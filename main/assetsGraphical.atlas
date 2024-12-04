@@ -103,4 +103,7 @@ images {
 images {
   image: "/asssseettttsssss/icons/torque.png"
 }
+images {
+  image: "/asssseettttsssss/icons/logo.png"
+}
 extrude_borders: 2

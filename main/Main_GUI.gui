@@ -1,0 +1,49 @@
+fonts {
+  name: "Comic Sans MS 400"
+  font: "/asssseettttsssss/Comic Sans MS 400.font"
+}
+textures {
+  name: "assetsGraphical"
+  texture: "/main/assetsGraphical.atlas"
+}
+nodes {
+  position {
+    x: 960.0
+    y: 540.0
+  }
+  type: TYPE_BOX
+  texture: "assetsGraphical/background"
+  id: "splashBackground"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+}
+nodes {
+  position {
+    x: 960.0
+    y: 800.0
+  }
+  scale {
+    x: 0.5
+    y: 0.5
+    z: 0.5
+  }
+  type: TYPE_BOX
+  texture: "assetsGraphical/logo"
+  id: "logo"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+}
+layers {
+  name: "layer_0"
+}
+layers {
+  name: "layer_1"
+}
+layers {
+  name: "layer_2"
+}
+layers {
+  name: "layer_3"
+}
+material: "/builtins/materials/gui.material"
+adjust_reference: ADJUST_REFERENCE_PARENT
