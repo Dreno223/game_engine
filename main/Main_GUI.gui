@@ -4,7 +4,7 @@ fonts {
 }
 textures {
   name: "assetsGraphical"
-  texture: "/main/assetsGraphical.atlas"
+  texture: "/asssseettttsssss/assetsGraphical.atlas"
 }
 nodes {
   position {
