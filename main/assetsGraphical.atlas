@@ -1,0 +1,106 @@
+images {
+  image: "/asssseettttsssss/icons/back.png"
+}
+images {
+  image: "/asssseettttsssss/icons/background.jpg"
+}
+images {
+  image: "/asssseettttsssss/icons/brake.png"
+}
+images {
+  image: "/asssseettttsssss/icons/credits.png"
+}
+images {
+  image: "/asssseettttsssss/icons/dashboard.png"
+}
+images {
+  image: "/asssseettttsssss/icons/engines.png"
+}
+images {
+  image: "/asssseettttsssss/icons/gas.png"
+}
+images {
+  image: "/asssseettttsssss/icons/gear 1.png"
+}
+images {
+  image: "/asssseettttsssss/icons/gear 2.png"
+}
+images {
+  image: "/asssseettttsssss/icons/gear 3.png"
+}
+images {
+  image: "/asssseettttsssss/icons/gear 4.png"
+}
+images {
+  image: "/asssseettttsssss/icons/gear 5.png"
+}
+images {
+  image: "/asssseettttsssss/icons/gear 6.png"
+}
+images {
+  image: "/asssseettttsssss/icons/gear 7.png"
+}
+images {
+  image: "/asssseettttsssss/icons/gear down.png"
+}
+images {
+  image: "/asssseettttsssss/icons/gear n.png"
+}
+images {
+  image: "/asssseettttsssss/icons/gear up.png"
+}
+images {
+  image: "/asssseettttsssss/icons/gear.png"
+}
+images {
+  image: "/asssseettttsssss/icons/home 1.png"
+}
+images {
+  image: "/asssseettttsssss/icons/home.png"
+}
+images {
+  image: "/asssseettttsssss/icons/hp 1.png"
+}
+images {
+  image: "/asssseettttsssss/icons/hp.png"
+}
+images {
+  image: "/asssseettttsssss/icons/rpm.png"
+}
+images {
+  image: "/asssseettttsssss/icons/settings 1.png"
+}
+images {
+  image: "/asssseettttsssss/icons/settings.png"
+}
+images {
+  image: "/asssseettttsssss/icons/sound  engine.png"
+}
+images {
+  image: "/asssseettttsssss/icons/sound 1.png"
+}
+images {
+  image: "/asssseettttsssss/icons/sound master.png"
+}
+images {
+  image: "/asssseettttsssss/icons/sound UI.png"
+}
+images {
+  image: "/asssseettttsssss/icons/sound.png"
+}
+images {
+  image: "/asssseettttsssss/icons/speed.png"
+}
+images {
+  image: "/asssseettttsssss/icons/start 1.png"
+}
+images {
+  image: "/asssseettttsssss/icons/start.png"
+}
+images {
+  image: "/asssseettttsssss/icons/stop.png"
+}
+images {
+  image: "/asssseettttsssss/icons/torque.png"
+}
+extrude_borders: 2
