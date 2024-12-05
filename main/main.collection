@@ -9,7 +9,7 @@ embedded_instances {
   "material: \\\"/builtins/materials/sprite.material\\\"\\n"
   "textures {\\n"
   "  sampler: \\\"texture_sampler\\\"\\n"
-  "  texture: \\\"/asssseettttsssss/assetsGraphical.atlas\\\"\\n"
+  "  texture: \\\"/asssseettttsssss/icons/assetsGraphical.atlas\\\"\\n"
   "}\\n"
   "\"\n"
   "  position {\n"
@@ -26,7 +26,7 @@ embedded_instances {
   id: "main"
   data: "components {\n"
   "  id: \"main\"\n"
-  "  component: \"/main/scripts/main_control.script\"\n"
+  "  component: \"/main/scripts/main/main_control.script\"\n"
   "}\n"
   ""
 }

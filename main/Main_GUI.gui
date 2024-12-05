@@ -1,10 +1,10 @@
 fonts {
   name: "Comic Sans MS 400"
-  font: "/asssseettttsssss/Comic Sans MS 400.font"
+  font: "/asssseettttsssss/font/Comic Sans MS 400.font"
 }
 textures {
   name: "assetsGraphical"
-  texture: "/asssseettttsssss/assetsGraphical.atlas"
+  texture: "/asssseettttsssss/icons/assetsGraphical.atlas"
 }
 nodes {
   position {
