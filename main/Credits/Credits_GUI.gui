@@ -1,0 +1,32 @@
+fonts {
+  name: "Comic Sans MS 400"
+  font: "/asssseettttsssss/font/Comic Sans MS 400.font"
+}
+textures {
+  name: "assetsGraphical"
+  texture: "/asssseettttsssss/icons/assetsGraphical.atlas"
+}
+layers {
+  name: "layer_0"
+}
+layers {
+  name: "layer_1"
+}
+layers {
+  name: "layer_2"
+}
+layers {
+  name: "layer_3"
+}
+layers {
+  name: "layer_4"
+}
+layers {
+  name: "layer_5"
+}
+material: "/builtins/materials/gui.material"
+adjust_reference: ADJUST_REFERENCE_PARENT
+materials {
+  name: "always_on_top_font"
+  material: "/builtins/fonts/debug/always_on_top_font.material"
+}
