@@ -6,6 +6,44 @@ textures {
   name: "assetsGraphical"
   texture: "/asssseettttsssss/icons/assetsGraphical.atlas"
 }
+nodes {
+  position {
+    x: 200.0
+    y: 950.0
+  }
+  rotation {
+    y: 11.504
+  }
+  scale {
+    x: 0.5
+    y: 0.5
+    z: 0.5
+  }
+  type: TYPE_BOX
+  texture: "assetsGraphical/back"
+  id: "back"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+}
+nodes {
+  position {
+    x: 1720.0
+    y: 950.0
+  }
+  scale {
+    x: 0.5
+    y: 0.5
+    z: 0.5
+  }
+  size {
+    x: 800.0
+    y: 800.0
+  }
+  type: TYPE_BOX
+  texture: "assetsGraphical/credits"
+  id: "box"
+  inherit_alpha: true
+}
 layers {
   name: "layer_0"
 }
