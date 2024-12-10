@@ -1,0 +1,22 @@
+local function animateLogos(self)
+	local a = 0.5
+	local s = 1.25
+	local start_scale = 0.01
+	gui.set_scal( self.logo, vmath.vector4(start_scale, start_scale, start_scale, 0))
+
+	local from_color = gui.get_color(self,logo)
+	local to_color = gui.get_color(self,logo)
+	from_color.w = 0
+	gui.set_color (self.logo, from_color)
+
+
+	gui.animate(self.logo, gui.PROP_COLOR, to_color, gui.EASING_IN, 1.0, a)
+
+	gui.animate(self.logo, gui.PROP_SCALE, vmath.vector4(s, s, s, 0), gui.EASING_IN, 2, a, animatelogos)
+end
+
+local popupActive = false
+
+function init(self)
+
+	self.logo = gui.get_node("logo")
