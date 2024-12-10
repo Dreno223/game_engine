@@ -34,7 +34,7 @@ embedded_instances {
   id: "GUI"
   data: "components {\n"
   "  id: \"Main_GUI\"\n"
-  "  component: \"/main/Main_GUI.gui\"\n"
+  "  component: \"/main/main/Main_GUI.gui\"\n"
   "}\n"
   ""
 }
