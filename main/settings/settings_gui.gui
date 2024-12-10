@@ -1,2 +1,20 @@
+layers {
+  name: "layer_0"
+}
+layers {
+  name: "layer_1"
+}
+layers {
+  name: "layer_2"
+}
+layers {
+  name: "layer_3"
+}
+layers {
+  name: "layer_4"
+}
+layers {
+  name: "layer_5"
+}
 material: "/builtins/materials/gui.material"
 adjust_reference: ADJUST_REFERENCE_PARENT
