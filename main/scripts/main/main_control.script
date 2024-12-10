@@ -1,0 +1,3 @@
+local function gameSetup(self)
+-- to anitialize the game setup 
+end
