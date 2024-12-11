@@ -1,4 +1,4 @@
-BYPASS_SPLASH = false
+local BYPASS_SPLASH = false
 
 local function completeSplash()
 	print("Executing completeSplash")
@@ -11,11 +11,10 @@ local function animateLogos(self)
 	local start_scale = 0.01
 	gui.set_scale( self.logo, vmath.vector4(start_scale, start_scale, start_scale, 0))
 
-	local from_color = gui.get_color(self,logo)
-	local to_color = gui.get_color(self,logo)
+	local from_color = gui.get_color(self.logo)
+	local to_color = gui.get_color(self.logo)
 	from_color.w = 0
 	gui.set_color (self.logo, from_color)
-
 
 	gui.animate(self.logo, gui.PROP_COLOR, to_color, gui.EASING_IN, 1.5, a)
 	
@@ -27,7 +26,6 @@ local function animateButton2(self, node)
 	local s = 1
 	gui.animate(node, gui.PROP_SCALE, vmath.vector4(s, s, s, 0), gui.EASING_INOUT, 0.25, 0)
 end
-
 
 local function animateButton(node, d)
 
@@ -93,10 +91,6 @@ function on_message(self, message_id, message, sender)
 		animateButton(self.engines, 0.5)
 		animateButton(self.settings, 0.5)
 		animateButton(self.credits, 0.5)
-
-
-
-
 	end
 end
 

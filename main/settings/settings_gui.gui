@@ -1,3 +1,101 @@
+fonts {
+  name: "Comic Sans MS 400"
+  font: "/asssseettttsssss/font/Comic Sans MS 400.font"
+}
+textures {
+  name: "assetsGraphical"
+  texture: "/asssseettttsssss/icons/assetsGraphical.atlas"
+}
+nodes {
+  position {
+    x: 460.0
+    y: 995.0
+  }
+  scale {
+    x: 0.5
+    y: 0.5
+  }
+  type: TYPE_BOX
+  texture: "assetsGraphical/back"
+  id: "back"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+}
+nodes {
+  position {
+    x: 160.0
+    y: 995.0
+  }
+  scale {
+    x: 0.5
+    y: 0.5
+  }
+  type: TYPE_BOX
+  texture: "assetsGraphical/home"
+  id: "home"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+}
+nodes {
+  position {
+    x: 1760.0
+    y: 995.0
+  }
+  scale {
+    x: 0.5
+    y: 0.5
+  }
+  type: TYPE_BOX
+  texture: "assetsGraphical/sound"
+  id: "sound"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+}
+nodes {
+  position {
+    x: 500.0
+    y: 706.0
+  }
+  scale {
+    x: 0.5
+    y: 0.5
+  }
+  type: TYPE_BOX
+  texture: "assetsGraphical/sound  engine"
+  id: "Engine_vol"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+}
+nodes {
+  position {
+    x: 500.0
+    y: 506.0
+  }
+  scale {
+    x: 0.5
+    y: 0.5
+  }
+  type: TYPE_BOX
+  texture: "assetsGraphical/sound UI"
+  id: "UI_vol"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+}
+nodes {
+  position {
+    x: 500.0
+    y: 306.0
+  }
+  scale {
+    x: 0.5
+    y: 0.5
+  }
+  type: TYPE_BOX
+  texture: "assetsGraphical/sound master"
+  id: "Master_vol"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+}
 layers {
   name: "layer_0"
 }

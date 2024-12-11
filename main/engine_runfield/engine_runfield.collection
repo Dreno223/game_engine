@@ -19,3 +19,11 @@ embedded_instances {
     y: 540.0
   }
 }
+embedded_instances {
+  id: "engine_run"
+  data: "components {\n"
+  "  id: \"engine_run\"\n"
+  "  component: \"/main/engine_runfield/engine_run.gui\"\n"
+  "}\n"
+  ""
+}
