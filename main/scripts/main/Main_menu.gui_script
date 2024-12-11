@@ -1,3 +1,5 @@
+BYPASS_SPLASH = false
+
 local function animateLogos(self)
 	local a = 0.5
 	local s = 1.25
@@ -18,5 +20,30 @@ end
 local popupActive = false
 
 function init(self)
+	msg.post(".", "acquire_input_focus")
 
-	self.logo = gui.get_node("logo")
+	-- Create Script Properties for each Node in the GUI
+	self.logo = gui.get_node("Logo")
+	self.settings = gui.get_node("settings")
+	self.credits = gui.get_node("credits")
+	self.engines = gui.get_node("engines")
+
+	-- Start the Animations for the Studio and Game Logos
+	if BYPASS_SPLASH == false then
+		animateLogos(self)
+
+	elseif BYPASS_SPLASH == true then
+		msg.post("/controller#main_controller", "splashComplete")
+	end
+
+	-- Disable Active Game GUI Nodes until SplashScreen is complete
+	gui.set_enabled(self.settings, false)
+	gui.set_enabled(self.credits, false)
+	gui.set_enabled(self.engines, false)
+
+end
+
+
+function confirmEnd()
+	popupActive = false
+end
