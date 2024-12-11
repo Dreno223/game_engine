@@ -1,10 +1,15 @@
 BYPASS_SPLASH = false
 
+local function completeSplash()
+	print("Executing completeSplash")
+	msg.post("/controller#main_control", "splashComplete")
+end
+
 local function animateLogos(self)
 	local a = 0.5
 	local s = 1.25
 	local start_scale = 0.01
-	gui.set_scal( self.logo, vmath.vector4(start_scale, start_scale, start_scale, 0))
+	gui.set_scale( self.logo, vmath.vector4(start_scale, start_scale, start_scale, 0))
 
 	local from_color = gui.get_color(self,logo)
 	local to_color = gui.get_color(self,logo)
@@ -12,9 +17,38 @@ local function animateLogos(self)
 	gui.set_color (self.logo, from_color)
 
 
-	gui.animate(self.logo, gui.PROP_COLOR, to_color, gui.EASING_IN, 1.0, a)
+	gui.animate(self.logo, gui.PROP_COLOR, to_color, gui.EASING_IN, 1.5, a)
+	
+	gui.animate(self.logo, gui.PROP_SCALE, vmath.vector4(s, s, s, 0), gui.EASING_IN, 2, a, completeSplash)
+end
 
-	gui.animate(self.logo, gui.PROP_SCALE, vmath.vector4(s, s, s, 0), gui.EASING_IN, 2, a, animatelogos)
+local function animateButton2(self, node)
+	-- Animates scale back up to 100%
+	local s = 1
+	gui.animate(node, gui.PROP_SCALE, vmath.vector4(s, s, s, 0), gui.EASING_INOUT, 0.25, 0)
+end
+
+
+local function animateButton(node, d)
+
+	print("Executing animateButton")
+	-- Change Scale to reduce size
+	local start_scale = 0.5
+	gui.set_scale(node, vmath.vector4(start_scale, start_scale, start_scale, 0))
+
+	-- Get the current color and set alpha to 0 as a basis for fading up
+	local from_color = gui.get_color(node)
+	local to_color = gui.get_color(node)
+	from_color.w = 0
+	gui.set_color(node, from_color)
+
+	-- Animate the alpha value from 0 to 1
+	gui.animate(node, gui.PROP_COLOR, to_color, gui.EASING_IN, 0.2, d)
+
+	-- Animate the scale up to 120% and call animateButton2 when complete
+	local s = 1.2
+	gui.animate(node, gui.PROP_SCALE, vmath.vector4(s, s, s, 0),
+	gui.EASING_IN, 0.2, d, animateButton2)
 end
 
 local popupActive = false
@@ -23,7 +57,7 @@ function init(self)
 	msg.post(".", "acquire_input_focus")
 
 	-- Create Script Properties for each Node in the GUI
-	self.logo = gui.get_node("Logo")
+	self.logo = gui.get_node("logo")
 	self.settings = gui.get_node("settings")
 	self.credits = gui.get_node("credits")
 	self.engines = gui.get_node("engines")
@@ -37,12 +71,34 @@ function init(self)
 	end
 
 	-- Disable Active Game GUI Nodes until SplashScreen is complete
+	gui.set_enabled(self.logo, false)
 	gui.set_enabled(self.settings, false)
 	gui.set_enabled(self.credits, false)
 	gui.set_enabled(self.engines, false)
 
 end
 
+function on_message(self, message_id, message, sender)
+
+	if message_id == hash("startGame") then
+
+		print("Executing msg: startGame")
+
+		gui.set_enabled(self.logo, false)
+		gui.set_enabled(self.engines, false)
+		gui.set_enabled(self.settings, false)
+		gui.set_enabled(self.credits, true)
+
+		-- Animates the display of each menu button, with a short delay between them
+		animateButton(self.engines, 0.5)
+		animateButton(self.settings, 0.5)
+		animateButton(self.credits, 0.5)
+
+
+
+
+	end
+end
 
 function confirmEnd()
 	popupActive = false
