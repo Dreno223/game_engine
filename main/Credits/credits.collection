@@ -19,3 +19,11 @@ embedded_instances {
   "}\n"
   ""
 }
+embedded_instances {
+  id: "Credits_gui"
+  data: "components {\n"
+  "  id: \"Credits_GUI\"\n"
+  "  component: \"/main/credits/Credits_GUI.gui\"\n"
+  "}\n"
+  ""
+}
