@@ -1,9 +1,9 @@
-name: "settings"
+name: "main"
 scale_along_z: 0
 embedded_instances {
-  id: "BG"
+  id: "background"
   data: "embedded_components {\n"
-  "  id: \"bg\"\n"
+  "  id: \"BG\"\n"
   "  type: \"sprite\"\n"
   "  data: \"default_animation: \\\"background\\\"\\n"
   "material: \\\"/builtins/materials/sprite.material\\\"\\n"
@@ -18,12 +18,23 @@ embedded_instances {
   "  }\n"
   "}\n"
   ""
+  position {
+    x: 1.0
+  }
 }
 embedded_instances {
-  id: "settings_gui"
+  id: "main"
   data: "components {\n"
-  "  id: \"settings_gui\"\n"
-  "  component: \"/main/settings/settings_gui.gui\"\n"
+  "  id: \"main\"\n"
+  "  component: \"/main/scripts/main/main_control.script\"\n"
+  "}\n"
+  ""
+}
+embedded_instances {
+  id: "GUI"
+  data: "components {\n"
+  "  id: \"Main_GUI\"\n"
+  "  component: \"/main/collection/main/Main_GUI.gui\"\n"
   "}\n"
   ""
 }

@@ -36,7 +36,7 @@ nodes {
   }
   type: TYPE_BOX
   texture: "assetsGraphical/settings 1"
-  id: "settings"
+  id: "setting"
   layer: "layer_1"
   inherit_alpha: true
   size_mode: SIZE_MODE_AUTO
@@ -53,7 +53,7 @@ nodes {
   }
   type: TYPE_BOX
   texture: "assetsGraphical/credits"
-  id: "credits"
+  id: "credit"
   layer: "layer_1"
   inherit_alpha: true
   size_mode: SIZE_MODE_AUTO
@@ -70,10 +70,62 @@ nodes {
   }
   type: TYPE_BOX
   texture: "assetsGraphical/engines"
-  id: "engines"
+  id: "engine"
   layer: "layer_1"
   inherit_alpha: true
   size_mode: SIZE_MODE_AUTO
+}
+nodes {
+  position {
+    x: 950.0
+    y: 579.0
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  type: TYPE_TEXT
+  text: "engines\n"
+  ""
+  font: "Comic Sans MS 400"
+  id: "engines"
+  layer: "layer_2"
+  inherit_alpha: true
+  visible: false
+}
+nodes {
+  position {
+    x: 950.0
+    y: 375.0
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  type: TYPE_TEXT
+  text: "settings_text"
+  font: "Comic Sans MS 400"
+  id: "settings"
+  layer: "layer_2"
+  inherit_alpha: true
+  visible: false
+}
+nodes {
+  position {
+    x: 950.0
+    y: 168.0
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  type: TYPE_TEXT
+  text: "credits_text"
+  font: "Comic Sans MS 400"
+  id: "credits"
+  layer: "layer_2"
+  inherit_alpha: true
+  visible: false
 }
 layers {
   name: "layer_0"

@@ -1,9 +1,9 @@
-name: "main"
+name: "engine_runfield"
 scale_along_z: 0
 embedded_instances {
-  id: "background"
+  id: "BG"
   data: "embedded_components {\n"
-  "  id: \"BG\"\n"
+  "  id: \"sprite\"\n"
   "  type: \"sprite\"\n"
   "  data: \"default_animation: \\\"background\\\"\\n"
   "material: \\\"/builtins/materials/sprite.material\\\"\\n"
@@ -12,29 +12,18 @@ embedded_instances {
   "  texture: \\\"/asssseettttsssss/icons/assetsGraphical.atlas\\\"\\n"
   "}\\n"
   "\"\n"
-  "  position {\n"
-  "    x: 960.0\n"
-  "    y: 540.0\n"
-  "  }\n"
   "}\n"
   ""
   position {
-    x: 1.0
+    x: 960.0
+    y: 540.0
   }
 }
 embedded_instances {
-  id: "main"
+  id: "engine_run"
   data: "components {\n"
-  "  id: \"main\"\n"
-  "  component: \"/main/scripts/main/main_control.script\"\n"
-  "}\n"
-  ""
-}
-embedded_instances {
-  id: "GUI"
-  data: "components {\n"
-  "  id: \"Main_GUI\"\n"
-  "  component: \"/main/main/Main_GUI.gui\"\n"
+  "  id: \"engine_run\"\n"
+  "  component: \"/main/collection/engine_run/engine_run.gui\"\n"
   "}\n"
   ""
 }

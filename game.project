@@ -1,5 +1,5 @@
 [bootstrap]
-main_collection = /main/main/main.collectionc
+main_collection = /main/proxy/loader.collectionc
 
 [script]
 shared_state = 1
