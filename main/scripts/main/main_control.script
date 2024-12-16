@@ -2,17 +2,3 @@ local function gameSetup(self)
 -- to anitialize the game setup 
 end
 
-function on_message(self, message_id, message, sender)
-
-	-- Process Inbound Messages
-
-	-- Starts game setup when the SplashScreen sequence is completed
-	if message_id == hash("splashComplete") then
-		print("Processing msg: splashComplete within main.script")
-		--msg.post("/main", "startGame")
-		msg.post("/mainMenu#Main_menu", "startGame")
-		gameSetup(self)
-	
-
-	end    
-end
