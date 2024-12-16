@@ -8,15 +8,16 @@ local function unload_main(self)
 end
 
 local function load_engine_run(self) 
-	msg.post("loader#load_engine_runfield", "load")
-	msg.post("loader#load_engine_runfield", "enable")
+	msg.post("loader#engine_run", "load")
+	msg.post("loader#engine_run", "enable")
 end
 
+-- -------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 function init(self)
 	msg.post(".", "acquire_input_focus")
 	load_main(self)
 end
-
+-- -------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 function on_message(self, message_id, message, sender)
 	if message_id == hash("start_engines") then 
 		unload_main(self)
