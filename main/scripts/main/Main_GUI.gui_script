@@ -6,6 +6,7 @@ function on_input(self, action_id, action)
 	if(action_id == hash("touch") and action.released == true) then
 		local textengines = gui.get_node("engines")
 		if(gui.pick_node(textengines,action.x,action.y)) then
+			print(msg.url())
 			msg.post("loader:/loader#loader", "start_engines")
 		end
 	end
