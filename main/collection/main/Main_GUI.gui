@@ -1,4 +1,4 @@
-script: "/main/scripts/main/Main_menu.gui_script"
+script: "/main/scripts/main/Main_GUI.gui_script"
 fonts {
   name: "Comic Sans MS 400"
   font: "/asssseettttsssss/font/Comic Sans MS 400.font"
