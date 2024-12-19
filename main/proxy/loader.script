@@ -12,6 +12,11 @@ local function load_engine_run(self)
 	msg.post("loader#engine_run", "enable")
 end
 
+local function unload_engine_run(self) 
+	msg.post("loader#engine_run", "unload")
+	msg.post("loader#engine_run", "disable")
+end
+
 -- -------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 function init(self)
 	msg.post(".", "acquire_input_focus")
@@ -19,7 +24,7 @@ function init(self)
 end
 -- -------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 function on_message(self, message_id, message, sender)
-	if message_id == hash("start_engines") then 
+	if message_id == hash("engine_run") then 
 		unload_main(self)
 		load_engine_run(self)
 	end
