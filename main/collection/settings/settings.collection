@@ -23,7 +23,7 @@ embedded_instances {
   id: "settings_gui"
   data: "components {\n"
   "  id: \"settings_gui\"\n"
-  "  component: \"/main/collection/settings/settings_gui.gui\"\n"
+  "  component: \"/main/collection/settings/settings.gui\"\n"
   "}\n"
   ""
 }
