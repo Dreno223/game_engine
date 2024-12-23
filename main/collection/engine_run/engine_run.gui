@@ -251,6 +251,199 @@ nodes {
   inherit_alpha: true
   size_mode: SIZE_MODE_AUTO
 }
+nodes {
+  position {
+    x: 143.0
+    y: 968.0
+  }
+  scale {
+    x: 1.171886
+    y: 1.570884
+    z: 0.9072
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  type: TYPE_TEXT
+  text: "homebt"
+  font: "Comic Sans MS 400"
+  id: "homebt"
+  layer: "layer_1"
+  inherit_alpha: true
+  visible: false
+}
+nodes {
+  position {
+    x: 457.0
+    y: 968.0
+  }
+  scale {
+    x: 1.1
+    y: 1.6
+    z: 0.9
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  type: TYPE_TEXT
+  text: "backbt"
+  font: "Comic Sans MS 400"
+  id: "backbt"
+  layer: "layer_1"
+  inherit_alpha: true
+  visible: false
+}
+nodes {
+  position {
+    x: 1448.0
+    y: 159.0
+  }
+  scale {
+    x: 0.524301
+    y: 2.360508
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  type: TYPE_TEXT
+  text: "gaspdl"
+  font: "Comic Sans MS 400"
+  id: "gaspdl"
+  layer: "layer_1"
+  inherit_alpha: true
+  visible: false
+}
+nodes {
+  position {
+    x: 1306.0
+    y: 169.0
+  }
+  scale {
+    x: 0.437855
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  type: TYPE_TEXT
+  text: "brkpdl"
+  font: "Comic Sans MS 400"
+  id: "brkpdl"
+  layer: "layer_1"
+  inherit_alpha: true
+  visible: false
+}
+nodes {
+  position {
+    x: 1120.0
+    y: 130.0
+  }
+  scale {
+    x: -0.300354
+    y: -1.345637
+    z: -1.08
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  type: TYPE_TEXT
+  text: "gruppdl"
+  font: "Comic Sans MS 400"
+  id: "gruppdl"
+  layer: "layer_1"
+  inherit_alpha: true
+  visible: false
+}
+nodes {
+  position {
+    x: 1838.0
+    y: 163.0
+  }
+  scale {
+    x: 0.585851
+    y: 0.65269
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  type: TYPE_TEXT
+  text: "startbt"
+  font: "Comic Sans MS 400"
+  id: "startbt"
+  layer: "layer_1"
+  inherit_alpha: true
+  visible: false
+}
+nodes {
+  position {
+    x: 795.0
+    y: 130.0
+  }
+  scale {
+    x: -0.300354
+    y: -1.345637
+    z: -1.08
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  type: TYPE_TEXT
+  text: "geardownpdl"
+  font: "Comic Sans MS 400"
+  id: "grdownpdl"
+  layer: "layer_1"
+  inherit_alpha: true
+  visible: false
+}
+nodes {
+  position {
+    x: 1837.0
+    y: 65.0
+  }
+  scale {
+    x: 0.585851
+    y: 0.65269
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  type: TYPE_TEXT
+  text: "stopbtn"
+  font: "Comic Sans MS 400"
+  id: "stopbtn"
+  layer: "layer_1"
+  inherit_alpha: true
+  visible: false
+}
+nodes {
+  position {
+    x: 1745.0
+    y: 968.0
+  }
+  scale {
+    x: 1.1
+    y: 1.6
+    z: 0.9
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  type: TYPE_TEXT
+  text: "stopbtn"
+  font: "Comic Sans MS 400"
+  id: "stopbtn1"
+  layer: "layer_1"
+  inherit_alpha: true
+  visible: false
+}
 layers {
   name: "layer_0"
 }

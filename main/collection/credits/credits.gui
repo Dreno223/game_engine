@@ -20,7 +20,7 @@ nodes {
   type: TYPE_BOX
   texture: "assetsGraphical/back"
   id: "back"
-  layer: "layer_1"
+  layer: "layer_0"
   inherit_alpha: true
   size_mode: SIZE_MODE_AUTO
 }
@@ -43,6 +43,28 @@ nodes {
   id: "credits"
   layer: "layer_0"
   inherit_alpha: true
+}
+nodes {
+  position {
+    x: 146.0
+    y: 969.0
+  }
+  scale {
+    x: 1.1
+    y: 1.6
+    z: 0.9
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  type: TYPE_TEXT
+  text: "backbt"
+  font: "Comic Sans MS 400"
+  id: "backbt"
+  layer: "layer_1"
+  inherit_alpha: true
+  visible: false
 }
 layers {
   name: "layer_0"
