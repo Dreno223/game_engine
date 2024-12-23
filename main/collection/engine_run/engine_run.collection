@@ -3,7 +3,7 @@ scale_along_z: 0
 embedded_instances {
   id: "BG"
   data: "embedded_components {\n"
-  "  id: \"sprite\"\n"
+  "  id: \"BG\"\n"
   "  type: \"sprite\"\n"
   "  data: \"default_animation: \\\"background\\\"\\n"
   "material: \\\"/builtins/materials/sprite.material\\\"\\n"
@@ -34,7 +34,6 @@ embedded_instances {
   "  type: \"sprite\"\n"
   "  data: \"default_animation: \\\"i4 engine animation\\\"\\n"
   "material: \\\"/builtins/materials/sprite.material\\\"\\n"
-  "playback_rate: 5.0\\n"
   "textures {\\n"
   "  sampler: \\\"texture_sampler\\\"\\n"
   "  texture: \\\"/asssseettttsssss/engine animation/engine_colection.atlas\\\"\\n"

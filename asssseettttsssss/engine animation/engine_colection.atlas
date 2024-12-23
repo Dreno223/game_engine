@@ -73,6 +73,6 @@ animations {
     image: "/asssseettttsssss/engine animation/frame_23_delay-0.1s.png"
   }
   playback: PLAYBACK_LOOP_FORWARD
-  fps: 120
+  fps: 23
 }
 extrude_borders: 2
