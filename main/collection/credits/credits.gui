@@ -1,3 +1,4 @@
+script: "/main/scripts/credits/credits_GUI.gui_script"
 fonts {
   name: "Comic Sans MS 400"
   font: "/asssseettttsssss/font/Comic Sans MS 400.font"
@@ -9,10 +10,7 @@ textures {
 nodes {
   position {
     x: 160.0
-    y: 995.0
-  }
-  rotation {
-    y: 11.504
+    y: 990.0
   }
   scale {
     x: 0.5
@@ -22,7 +20,7 @@ nodes {
   type: TYPE_BOX
   texture: "assetsGraphical/back"
   id: "back"
-  layer: "layer_0"
+  layer: "layer_1"
   inherit_alpha: true
   size_mode: SIZE_MODE_AUTO
 }

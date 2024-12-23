@@ -1,3 +1,4 @@
+script: "/main/scripts/settings/settings_GUI.gui_script"
 fonts {
   name: "Comic Sans MS 400"
   font: "/asssseettttsssss/font/Comic Sans MS 400.font"

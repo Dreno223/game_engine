@@ -1,39 +1,26 @@
 local function load_credits(self) 
 	msg.post("loader#credits", "load")
-	msg.post("loader#engine_run", "unload")
-	msg.post("loader#main", "unload")
-	msg.post("loader#settings", "unload")
+	msg.post("loader#credits", "enable")
 end
 
 local function unload_credits(self) 
 	msg.post("loader#credits", "unload")
 	msg.post("loader#main", "load")
-	msg.post("loader#engine_run", "unload")
-	msg.post("loader#settings", "unload")
 end
 
 local function load_engine_run(self) 
 	msg.post("loader#engine_run", "load")
 	msg.post("loader#engine_run", "enable")
-	msg.post("loader#main", "unload")
-	msg.post("loader#settings", "unload")
-	msg.post("loader#credits", "unload")
 end
 
 local function unload_engine_run(self) 
-	msg.post("loader#credits", "unload")
 	msg.post("loader#main", "load")
-	msg.post("loader#engine_run", "disable")
 	msg.post("loader#engine_run", "unload")
-	msg.post("loader#settings", "unload")
 end
 
 local function load_main(self) 
 	msg.post("loader#main", "load")
 	msg.post("loader#main", "enable")
-	msg.post("loader#credits", "unload")
-	msg.post("loader#engine_run", "unload")
-	msg.post("loader#settings", "unload")
 end
 
 local function unload_main(self) 
@@ -42,17 +29,12 @@ end
 
 local function load_settings(self) 
 	msg.post("loader#settings", "load")
-	msg.post("loader#credits", "unload")
-	msg.post("loader#main", "unload")
-	msg.post("loader#engine_run", "unload")
 	msg.post("loader#settings", "enable")
 end
 
 local function unload_settings(self) 
 	msg.post("loader#settings", "unload")
-	msg.post("loader#credits", "unload")
 	msg.post("loader#main", "load")
-	msg.post("loader#engine_run", "unload")
 end
 
 -- -------------------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -62,21 +44,21 @@ function init(self)
 end
 -- -------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 function on_message(self, message_id, message, sender)
-	if messege_id == hash("load_credits") then
-		unload_main(self)
+	if message_id == hash("load_credits") then
 		load_credits(self)
-	end
-	if messege_id == hash("unload_credits") then
-		unload_credits(self)
-		load_main(self)
-	end
-	if message_id == hash("engine_run") then 
 		unload_main(self)
-		load_engine_run(self)
 	end
-	if messege_id == hash("unload_engine_run") then
-		unload_engine_run(self)
+	if message_id == hash("unload_credits") then
 		load_main(self)
+		unload_credits(self)
+	end
+	if message_id == hash("engine_run") then
+		load_engine_run(self)
+		unload_main(self)
+	end
+	if message_id == hash("unload_engine_run") then
+		load_main(self)
+		unload_engine_run(self)
 	end
 	if message_id == hash("load_main") then
 		load_main(self)
@@ -85,11 +67,11 @@ function on_message(self, message_id, message, sender)
 		unload_main(self)
 	end
 	if message_id == hash("load_settings") then
-		unload_main(self)
 		load_settings(self)
+		unload_main(self)
 	end
 	if message_id == hash("unload_settings") then
-		unload_settings(self)
 		load_main(self)
+		unload_settings(self)
 	end
 end

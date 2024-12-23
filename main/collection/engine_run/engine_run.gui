@@ -1,3 +1,4 @@
+script: "/main/scripts/engine_runfield/engine_GUI.gui_script"
 fonts {
   name: "Comic Sans MS 400"
   font: "/asssseettttsssss/font/Comic Sans MS 400.font"
@@ -22,6 +23,7 @@ nodes {
   type: TYPE_BOX
   texture: "assetsGraphical/dashboard"
   id: "darshboard"
+  layer: "layer_0"
   inherit_alpha: true
   size_mode: SIZE_MODE_AUTO
 }
@@ -37,6 +39,7 @@ nodes {
   type: TYPE_BOX
   texture: "assetsGraphical/gear down"
   id: "gear_down"
+  layer: "layer_0"
   inherit_alpha: true
   size_mode: SIZE_MODE_AUTO
 }
@@ -52,6 +55,7 @@ nodes {
   type: TYPE_BOX
   texture: "assetsGraphical/gear up"
   id: "gear_up"
+  layer: "layer_0"
   inherit_alpha: true
   size_mode: SIZE_MODE_AUTO
 }
@@ -67,6 +71,7 @@ nodes {
   type: TYPE_BOX
   texture: "assetsGraphical/gas"
   id: "gas"
+  layer: "layer_0"
   inherit_alpha: true
   size_mode: SIZE_MODE_AUTO
 }
@@ -82,6 +87,7 @@ nodes {
   type: TYPE_BOX
   texture: "assetsGraphical/brake"
   id: "brake"
+  layer: "layer_0"
   inherit_alpha: true
   size_mode: SIZE_MODE_AUTO
 }
@@ -97,6 +103,7 @@ nodes {
   type: TYPE_BOX
   texture: "assetsGraphical/home"
   id: "home"
+  layer: "layer_0"
   inherit_alpha: true
   size_mode: SIZE_MODE_AUTO
 }
@@ -112,6 +119,7 @@ nodes {
   type: TYPE_BOX
   texture: "assetsGraphical/hp"
   id: "hp"
+  layer: "layer_0"
   inherit_alpha: true
   size_mode: SIZE_MODE_AUTO
 }
@@ -127,6 +135,7 @@ nodes {
   type: TYPE_BOX
   texture: "assetsGraphical/rpm"
   id: "rpm"
+  layer: "layer_0"
   inherit_alpha: true
   size_mode: SIZE_MODE_AUTO
 }
@@ -142,6 +151,7 @@ nodes {
   type: TYPE_BOX
   texture: "assetsGraphical/torque"
   id: "Torque"
+  layer: "layer_0"
   inherit_alpha: true
   size_mode: SIZE_MODE_AUTO
 }
@@ -157,6 +167,7 @@ nodes {
   type: TYPE_BOX
   texture: "assetsGraphical/speed"
   id: "speed"
+  layer: "layer_0"
   inherit_alpha: true
   size_mode: SIZE_MODE_AUTO
 }
@@ -172,6 +183,7 @@ nodes {
   type: TYPE_BOX
   texture: "assetsGraphical/settings"
   id: "settings"
+  layer: "layer_0"
   inherit_alpha: true
   size_mode: SIZE_MODE_AUTO
 }
@@ -187,6 +199,7 @@ nodes {
   type: TYPE_BOX
   texture: "assetsGraphical/gear"
   id: "gear"
+  layer: "layer_0"
   inherit_alpha: true
   size_mode: SIZE_MODE_AUTO
 }
@@ -202,6 +215,7 @@ nodes {
   type: TYPE_BOX
   texture: "assetsGraphical/start 1"
   id: "start"
+  layer: "layer_0"
   inherit_alpha: true
   size_mode: SIZE_MODE_AUTO
 }
@@ -217,6 +231,7 @@ nodes {
   type: TYPE_BOX
   texture: "assetsGraphical/stop"
   id: "stop"
+  layer: "layer_0"
   inherit_alpha: true
   size_mode: SIZE_MODE_AUTO
 }
@@ -232,6 +247,7 @@ nodes {
   type: TYPE_BOX
   texture: "assetsGraphical/back"
   id: "back"
+  layer: "layer_0"
   inherit_alpha: true
   size_mode: SIZE_MODE_AUTO
 }

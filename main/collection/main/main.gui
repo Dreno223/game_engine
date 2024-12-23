@@ -103,7 +103,7 @@ nodes {
     y: 100.0
   }
   type: TYPE_TEXT
-  text: "settings_text"
+  text: "settings"
   font: "Comic Sans MS 400"
   id: "settings"
   layer: "layer_3"
@@ -120,7 +120,7 @@ nodes {
     y: 100.0
   }
   type: TYPE_TEXT
-  text: "credits_text"
+  text: "credits"
   font: "Comic Sans MS 400"
   id: "credits"
   layer: "layer_3"
