@@ -1,4 +1,4 @@
-script: "/main/scripts/engine_runfield/engine_GUI.gui_script"
+script: "/main/scripts/engine_run/engine_GUI.gui_script"
 fonts {
   name: "Comic Sans MS 400"
   font: "/asssseettttsssss/font/Comic Sans MS 400.font"
@@ -415,9 +415,9 @@ nodes {
     y: 100.0
   }
   type: TYPE_TEXT
-  text: "stopbtn"
+  text: "stopbt"
   font: "Comic Sans MS 400"
-  id: "stopbtn"
+  id: "stopbt"
   layer: "layer_1"
   inherit_alpha: true
   visible: false
@@ -437,9 +437,9 @@ nodes {
     y: 100.0
   }
   type: TYPE_TEXT
-  text: "stopbtn"
+  text: "settingsbt"
   font: "Comic Sans MS 400"
-  id: "stopbtn1"
+  id: "settingsbt"
   layer: "layer_1"
   inherit_alpha: true
   visible: false
