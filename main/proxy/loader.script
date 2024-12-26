@@ -35,31 +35,39 @@ local function unload_settings(self)
 end
 
 -- -------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+-- input area
 function init(self)
 	msg.post(".", "acquire_input_focus")
 	load_main(self)
 end
 -- -------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+-- sound button
+local button = ("loader:/button#button_1")
+-- -------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 function on_message(self, message_id, message, sender)
 	if message_id == hash("load_credits") then
+		msg.post(button, "play_sound")
 		load_credits(self)
 	end
 	if message_id == hash("unload_credits") then
 		unload_credits(self)
 	end
 	if message_id == hash("engine_run") then
+		msg.post(button, "play_sound")
 		load_engine_run(self)
 	end
 	if message_id == hash("unload_engine_run") then
 		unload_engine_run(self)
 	end
 	if message_id == hash("load_main") then
+		msg.post(button, "play_sound")
 		load_main(self)
 	end
 	if message_id == hash("unload_main") then
 		unload_main(self)
 	end
 	if message_id == hash("load_settings") then
+		msg.post(button, "play_sound")
 		load_settings(self)
 	end
 	if message_id == hash("unload_settings") then
