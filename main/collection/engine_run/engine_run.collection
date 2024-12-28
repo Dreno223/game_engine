@@ -29,7 +29,11 @@ embedded_instances {
 }
 embedded_instances {
   id: "engine"
-  data: "embedded_components {\n"
+  data: "components {\n"
+  "  id: \"engine_control\"\n"
+  "  component: \"/main/scripts/engine_run/engine_control.script\"\n"
+  "}\n"
+  "embedded_components {\n"
   "  id: \"i4\"\n"
   "  type: \"sprite\"\n"
   "  data: \"default_animation: \\\"i4 engine animation\\\"\\n"

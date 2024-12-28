@@ -9,8 +9,8 @@ end
 function on_input(self, action_id, action)
 end
 
---function on_message(self, message_id, message, sender)
---	if message_id == hash("gas_increase") then
---		go.set("engine_run/:engine#engine_sound_0", "speed", speed * 4)
---	end
---end
+function on_message(self, message_id, message, sender)
+	if message_id == hash("gas_increase") then
+		go.set("engine_run/:engine#engine_sound_0", "speed", speed * 4)
+	end
+end
