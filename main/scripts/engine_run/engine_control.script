@@ -11,6 +11,7 @@ end
 
 function on_message(self, message_id, message, sender)
 	if message_id == hash("gas_increase") then
+		local speed = go.get("engine_run/:engine#engine_sound_0", "speed")
 		go.set("engine_run/:engine#engine_sound_0", "speed", speed * 4)
 	end
 end
