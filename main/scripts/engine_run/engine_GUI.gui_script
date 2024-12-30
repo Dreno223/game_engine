@@ -27,12 +27,14 @@ function on_input(self, action_id, action)
 		local textstartbt = gui.get_node("startbt")
 		if(gui.pick_node(textstartbt,action.x,action.y)) then
 			msg.post("engine_run:/engine#engine_sound_1", "play_sound")
+			msg.post("engine#engine_control", "start")
 		end
 	end
 	if(action_id == hash("touch") and action.released == true) then
 		local textstopbt = gui.get_node("stopbt")
 		if(gui.pick_node(textstopbt,action.x,action.y)) then
-			msg.post("engine_run:/engine#engine_sound_1https://defold.com/examples/input/mouse_and_touch/", "stop_sound")
+			msg.post("engine_run:/engine#engine_sound_1", "stop_sound")
+			msg.post("engine#engine_control", "stop")
 		end
 	end
 -- engine gas and break
