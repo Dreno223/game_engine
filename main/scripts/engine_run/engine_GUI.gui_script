@@ -54,15 +54,13 @@ function on_input(self, action_id, action)
 	if(action_id == hash("touch") and action.released == true) then
 		local textgruppdl = gui.get_node("gruppdl")
 		if(gui.pick_node(textgruppdl,action.x,action.y)) then
-			gear = gear + 1
-			print(gear)
+			msg.post("engine#engine_control", "gearup")
 		end
 	end
 	if(action_id == hash("touch") and action.released == true) then
-		local textdownpdl = gui.get_node("grdownpdl")
-		if(gui.pick_node(textdownpdl,action.x,action.y)) then
-			gear = gear - 1
-			print(gear)
+		local textgrdownpdl = gui.get_node("grdownpdl")
+		if(gui.pick_node(textgrdownpdl,action.x,action.y)) then
+			msg.post("engine#engine_control", "geardown")
 		end
 	end
 end
