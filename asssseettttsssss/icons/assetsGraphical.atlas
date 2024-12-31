@@ -106,4 +106,10 @@ images {
 images {
   image: "/asssseettttsssss/icons/logo.png"
 }
+images {
+  image: "/asssseettttsssss/icons/slider bar.png"
+}
+images {
+  image: "/asssseettttsssss/icons/slider circle.png"
+}
 extrude_borders: 2

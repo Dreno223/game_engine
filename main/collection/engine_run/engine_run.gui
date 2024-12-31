@@ -444,6 +444,66 @@ nodes {
   inherit_alpha: true
   visible: false
 }
+nodes {
+  position {
+    x: 460.0
+    y: 100.0
+  }
+  scale {
+    x: 0.5
+    y: 0.5
+  }
+  type: TYPE_BOX
+  texture: "assetsGraphical/slider bar"
+  id: "slider_hp"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+}
+nodes {
+  position {
+    x: 460.0
+    y: 300.0
+  }
+  scale {
+    x: 0.5
+    y: 0.5
+  }
+  type: TYPE_BOX
+  texture: "assetsGraphical/slider bar"
+  id: "slider_rpm"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+}
+nodes {
+  position {
+    x: 460.0
+    y: 500.0
+  }
+  scale {
+    x: 0.5
+    y: 0.5
+  }
+  type: TYPE_BOX
+  texture: "assetsGraphical/slider bar"
+  id: "slider_torque"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+}
+nodes {
+  position {
+    x: 460.0
+    y: 700.0
+  }
+  scale {
+    x: 0.5
+    y: 0.5
+  }
+  type: TYPE_BOX
+  texture: "assetsGraphical/slider bar"
+  id: "slider_limiter"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+}
 layers {
   name: "layer_0"
 }
