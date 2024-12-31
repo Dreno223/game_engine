@@ -147,6 +147,90 @@ nodes {
   inherit_alpha: true
   visible: false
 }
+nodes {
+  position {
+    x: 1235.0
+    y: 675.0
+  }
+  type: TYPE_BOX
+  texture: "assetsGraphical/slider bar"
+  id: "engine_vol_slider"
+  layer: "layer_0"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+}
+nodes {
+  position {
+    x: 1235.0
+    y: 475.0
+  }
+  type: TYPE_BOX
+  texture: "assetsGraphical/slider bar"
+  id: "ui_vol_slider"
+  layer: "layer_0"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+}
+nodes {
+  position {
+    x: 1235.0
+    y: 275.0
+  }
+  type: TYPE_BOX
+  texture: "assetsGraphical/slider bar"
+  id: "master_vol_slider"
+  layer: "layer_0"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+}
+nodes {
+  position {
+    x: 1700.0
+    y: 675.0
+  }
+  scale {
+    x: 0.1
+    y: 0.1
+  }
+  type: TYPE_BOX
+  texture: "assetsGraphical/slider circle"
+  id: "slider_circle_engine"
+  layer: "layer_1"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+}
+nodes {
+  position {
+    x: 1700.0
+    y: 475.0
+  }
+  scale {
+    x: 0.1
+    y: 0.1
+  }
+  type: TYPE_BOX
+  texture: "assetsGraphical/slider circle"
+  id: "slider_circle_ui"
+  layer: "layer_1"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+}
+nodes {
+  position {
+    x: 1700.0
+    y: 275.0
+  }
+  scale {
+    x: 0.1
+    y: 0.1
+  }
+  type: TYPE_BOX
+  texture: "assetsGraphical/slider circle"
+  id: "slider_circle_master"
+  layer: "layer_1"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+}
 layers {
   name: "layer_0"
 }

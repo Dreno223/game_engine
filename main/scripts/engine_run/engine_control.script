@@ -7,7 +7,6 @@ function init (self)
 	local playback_rate = go.get("engine#i4", "playback_rate")
 	go.set ("engine#i4", "playback_rate", playback_rate * 0)
 end
-
 -- gear local variable
 local gear = 0
 
@@ -31,13 +30,13 @@ function on_message(self, message_id, message, sender)
 		local speed = go.get("engine#engine_sound_1", "speed")
 		go.set("engine#engine_sound_1", "speed", speed + 0.05)
 		local playback_rate = go.get("engine#i4", "playback_rate")
-		go.set ("engine#i4", "playback_rate", playback_rate + 0.1)
+		go.set ("engine#i4", "playback_rate", playback_rate + 0.125)
 	end
 	if message_id == hash("gas_decrease") then
 		local speed = go.get("engine#engine_sound_1", "speed")
 		go.set("engine#engine_sound_1", "speed", (speed - 0.05))
 		local playback_rate = go.get("engine#i4", "playback_rate")
-		go.set ("engine#i4", "playback_rate", playback_rate - 0.1)
+		go.set ("engine#i4", "playback_rate", playback_rate - 0.125)
 	end
 	if message_id == hash("gearup") then
 		gear = gear + 1

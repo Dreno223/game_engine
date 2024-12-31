@@ -1,10 +1,9 @@
 -- input focus
 function init (self)
 	msg.post(".", "acquire_input_focus")
+	-- dragged objects
+	self.drag = false
 end
-
--- gear
-local gear = 0
 -- function on input
 function on_input(self, action_id, action)
 -- going to other tabs
@@ -50,7 +49,7 @@ function on_input(self, action_id, action)
 			msg.post("engine#engine_control", "gas_decrease")
 		end
 	end
-	-- gear up and down
+-- gear up and down
 	if(action_id == hash("touch") and action.released == true) then
 		local textgruppdl = gui.get_node("gruppdl")
 		if(gui.pick_node(textgruppdl,action.x,action.y)) then
@@ -61,6 +60,43 @@ function on_input(self, action_id, action)
 		local textgrdownpdl = gui.get_node("grdownpdl")
 		if(gui.pick_node(textgrdownpdl,action.x,action.y)) then
 			msg.post("engine#engine_control", "geardown")
+		end
+	end
+	-- slider program
+	if (action_id == hash("touch") and action.pressed == true) then
+		local nodeslider_circle0 = gui.get_node("slider_circle0")
+		self.drag = true
+		local mouse_position = vmath.vector3(action.x, 100, 0)
+		gui.set_position(nodeslider_circle0, mouse_position)
+		if action.released then
+			self.drag = false
+		end
+	end
+	if (action_id == hash("touch") and action.pressed == true) then
+		local nodeslider_circle1 = gui.get_node("slider_circle1")
+		self.drag = true
+		local mouse_position = vmath.vector3(action.x, 300, 0)
+		gui.set_position(nodeslider_circle1, mouse_position)
+		if action.released then
+			self.drag = false
+		end
+	end
+	if (action_id == hash("touch") and action.pressed == true) then
+		local nodeslider_circle2 = gui.get_node("slider_circle2")
+		self.drag = true
+		local mouse_position = vmath.vector3(action.x, 500, 0)
+		gui.set_position(nodeslider_circle2, mouse_position)
+		if action.released then
+			self.drag = false
+		end
+	end
+	if (action_id == hash("touch") and action.pressed == true) then
+		local nodeslider_circle3 = gui.get_node("slider_circle3")
+		self.drag = true
+		local mouse_position = vmath.vector3(action.x, 700, 0)
+		gui.set_position(nodeslider_circle3, mouse_position)
+		if action.released then
+			self.drag = false
 		end
 	end
 end
