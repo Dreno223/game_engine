@@ -1,11 +1,18 @@
+local mpos = vmath.vector3()
 -- input focus
 function init (self)
 	msg.post(".", "acquire_input_focus")
 	-- dragged objects
+	self.slider0 = gui.get_node("slider_circle0")
+	self.slider1 = gui.get_node("slider_circle1")
+	self.slider2 = gui.get_node("slider_circle2")
+	self.slider3 = gui.get_node("slider_circle3")
 	self.drag = false
+	self.selectedSlider = 0
 end
 -- function on input
 function on_input(self, action_id, action)
+	mpos = vmath.vector3(action.x, action.y, 1)
 -- going to other tabs
 	if(action_id == hash("touch") and action.released == true) then
 		local texthomebt = gui.get_node("homebt")
@@ -62,41 +69,60 @@ function on_input(self, action_id, action)
 			msg.post("engine#engine_control", "geardown")
 		end
 	end
+
+	
 	-- slider program
-	if (action_id == hash("touch") and action.pressed == true) then
-		local nodeslider_circle0 = gui.get_node("slider_circle0")
+	if action.pressed and gui.pick_node(self.slider0, action.x, action.y) then
 		self.drag = true
-		local mouse_position = vmath.vector3(action.x, 100, 0)
-		gui.set_position(nodeslider_circle0, mouse_position)
-		if action.released then
-			self.drag = false
+		self.selectedSlider = 0
+	elseif action.released then
+		self.drag = false
+	end
+	if action.pressed and gui.pick_node(self.slider1, action.x, action.y) then
+		self.drag = true
+		self.selectedSlider = 1
+	elseif action.released then
+		self.drag = false
+	end
+	if action.pressed and gui.pick_node(self.slider2, action.x, action.y) then
+		self.drag = true
+		self.selectedSlider = 2
+	elseif action.released then
+		self.drag = false
+	end
+	if action.pressed and gui.pick_node(self.slider3, action.x, action.y) then
+		self.drag = true
+		self.selectedSlider = 3
+	elseif action.released then
+		self.drag = false
+	end
+end
+
+
+-- SLIDER MOVEMENT
+local function moveSlider(self, dt)
+
+	local chosenslider = nil
+	if self.selectedSlider == 0 then
+		chosenslider = self.slider0
+	elseif self.selectedSlider == 1 then
+		chosenslider = self.slider1
+	elseif self.selectedSlider == 2 then
+		chosenslider = self.slider2
+	else
+		chosenslider = self.slider3
+	end
+	local sliderpos = gui.get_position(chosenslider)
+	local newpos = vmath.vector3(mpos.x, sliderpos.y ,1)
+	if mpos.x >=225 and mpos.x <= 695 then
+		if self.drag == true then
+			gui.set_position(chosenslider, newpos)
+		elseif self.drag == false then
+			gui.set_position(chosenslider, sliderpos)
 		end
 	end
-	if (action_id == hash("touch") and action.pressed == true) then
-		local nodeslider_circle1 = gui.get_node("slider_circle1")
-		self.drag = true
-		local mouse_position = vmath.vector3(action.x, 300, 0)
-		gui.set_position(nodeslider_circle1, mouse_position)
-		if action.released then
-			self.drag = false
-		end
-	end
-	if (action_id == hash("touch") and action.pressed == true) then
-		local nodeslider_circle2 = gui.get_node("slider_circle2")
-		self.drag = true
-		local mouse_position = vmath.vector3(action.x, 500, 0)
-		gui.set_position(nodeslider_circle2, mouse_position)
-		if action.released then
-			self.drag = false
-		end
-	end
-	if (action_id == hash("touch") and action.pressed == true) then
-		local nodeslider_circle3 = gui.get_node("slider_circle3")
-		self.drag = true
-		local mouse_position = vmath.vector3(action.x, 700, 0)
-		gui.set_position(nodeslider_circle3, mouse_position)
-		if action.released then
-			self.drag = false
-		end
-	end
+end
+
+function update(self, dt)
+	moveSlider(self, dt)
 end
