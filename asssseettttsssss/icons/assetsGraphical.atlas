@@ -112,4 +112,10 @@ images {
 images {
   image: "/asssseettttsssss/icons/slider circle.png"
 }
+images {
+  image: "/asssseettttsssss/engine animation/frame_00_delay-0.1s.png"
+}
+images {
+  image: "/asssseettttsssss/icons/Creepy-Funny-Meme-Download-Dark-300x200.png"
+}
 extrude_borders: 2

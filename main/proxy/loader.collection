@@ -57,3 +57,30 @@ embedded_instances {
   "}\n"
   ""
 }
+embedded_instances {
+  id: "bg"
+  data: "embedded_components {\n"
+  "  id: \"bg\"\n"
+  "  type: \"sprite\"\n"
+  "  data: \"default_animation: \\\"Creepy-Funny-Meme-Download-Dark-300x200\\\"\\n"
+  "material: \\\"/builtins/materials/sprite.material\\\"\\n"
+  "textures {\\n"
+  "  sampler: \\\"texture_sampler\\\"\\n"
+  "  texture: \\\"/asssseettttsssss/icons/assetsGraphical.atlas\\\"\\n"
+  "}\\n"
+  "\"\n"
+  "  position {\n"
+  "    z: -1.0\n"
+  "  }\n"
+  "}\n"
+  ""
+  position {
+    x: 960.0
+    y: 540.0
+  }
+  scale3 {
+    x: 6.406651
+    y: 5.377817
+    z: 7.4176
+  }
+}
