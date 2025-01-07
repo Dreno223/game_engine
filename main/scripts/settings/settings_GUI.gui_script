@@ -66,7 +66,7 @@ local function moveSlider(self, dt)
 	end
 	local sliderpos = gui.get_position(chosenslider)
 	local newpos = vmath.vector3(mpos.x, sliderpos.y ,1)
-	if mpos.x >=765 and mpos.x <= 1235 then
+	if mpos.x >=760 and mpos.x <= 1700 then
 		if self.drag == true then
 			gui.set_position(chosenslider, newpos)
 		elseif self.drag == false then
