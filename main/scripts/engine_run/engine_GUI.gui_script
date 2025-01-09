@@ -154,7 +154,22 @@ local function moveSlider(self, dt)
 		end
 	end
 end
+-- slider input 
 
+local function hp_slider(self, dt)
+	local sliderpos = gui.get_position(self.slider0)
+	local hp = 0
+	hp = (sliderpos.x - 225)
+	hp = math.floor((hp + 0.5) + 1) 
+	print(hp, "position")
+	hp = hp * 4
+	print(hp, "horsepower")
+	local hptext = tostring(hp)
+	gui.set_text(gui.get_node("hptext"),hptext)
+end
+
+-- update funtion
 function update(self, dt)
 	moveSlider(self, dt)
+	hp_slider(self, dt)
 end

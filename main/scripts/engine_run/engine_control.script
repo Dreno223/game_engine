@@ -7,12 +7,20 @@ function init (self)
 	local playback_rate = go.get("engine#i4", "playback_rate")
 	go.set ("engine#i4", "playback_rate", playback_rate * 0)
 end
--- gear local variable
+-- engine local variables
 local gear = 0
+local hp = 0
+local rpm = 0 
+local speed = 0
+local dyn_torque = 0
 
-function on_input(self, action_id, action)
-end
+-- constants
+local torque = 500
+local min_rpm = 500
+local max_rpm = 20000
+local tire_D = 18 
 
+-- on messege
 function on_message(self, message_id, message, sender)
 	if message_id == hash("start") then
 		local speed = go.get("engine#engine_sound_1", "speed")
@@ -45,11 +53,19 @@ function on_message(self, message_id, message, sender)
 		go.set ("engine#i4", "playback_rate", playback_rate - 0.125)
 	end
 	if message_id == hash("gearup") then
-		gear = gear + 1
-		print(gear)
+		if gear >= 6 then
+			print ("warning cant go over gear 6")
+		elseif gear < 6 then
+			gear = gear + 1
+			print(gear)
+		end
 	end
 	if message_id == hash("geardown") then
-		gear = gear - 1
-		print(gear)
+		if gear <= 0 then
+			print ("gear shifter is not equipped with reverse gear")
+		elseif gear >= 0 then
+			gear = gear - 1
+			print(gear)
+		end
 	end
 end
