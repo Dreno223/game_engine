@@ -5,6 +5,13 @@ local timer_id = nil
 -- gating button
 local is_start_enabled = true
 local is_running = false
+-- variables
+local gear = 0
+-- variables for slider
+local hp = 0
+local rpm = 0 
+local spd = 0
+local tq = 0
 -- input focus
 function init (self)
 	msg.post(".", "acquire_input_focus")
@@ -89,17 +96,29 @@ function on_input(self, action_id, action)
 		end
 		timer_active = false
 	end
--- gear up and down
+	-- gear up and down
 	if(action_id == hash("touch") and action.released == true) then
 		local textgruppdl = gui.get_node("gruppdl")
 		if(gui.pick_node(textgruppdl,action.x,action.y)) then
 			msg.post("engine#engine_control", "gearup")
+			if gear >= 6 then
+				print ("warning cant go over gear 6")
+			elseif gear < 6 then
+				gear = gear + 1
+				print(gear)
+			end
 		end
 	end
 	if(action_id == hash("touch") and action.released == true) then
 		local textgrdownpdl = gui.get_node("grdownpdl")
 		if(gui.pick_node(textgrdownpdl,action.x,action.y)) then
 			msg.post("engine#engine_control", "geardown")
+			if gear <= 0 then
+				print ("gear shifter is not equipped with reverse gear")
+			elseif gear >= 0 then
+				gear = gear - 1
+				print(gear)
+			end
 		end
 	end
 
@@ -154,11 +173,10 @@ local function moveSlider(self, dt)
 		end
 	end
 end
--- slider input 
 
+-- slider input 
 local function hp_slider(self, dt)
 	local sliderpos = gui.get_position(self.slider0)
-	local hp = 0
 	hp = (sliderpos.x - 225)
 	hp = math.floor(hp + 0.5) 
 	print(hp, "position")
@@ -171,7 +189,6 @@ end
 
 local function rpm_slider(self, dt)
 	local sliderpos = gui.get_position(self.slider1)
-	local rpm = 0
 	rpm = (sliderpos.x - 225)
 	rpm = math.floor(rpm + 0.5) 
 	print(rpm, "position")
@@ -184,7 +201,6 @@ end
 
 local function torque_slider(self, dt)
 	local sliderpos = gui.get_position(self.slider2)
-	local tq = 0
 	tq = (sliderpos.x - 225)
 	tq = math.floor(tq + 0.5) 
 	print(tq, "position")
@@ -197,7 +213,6 @@ end
 
 local function speed_slider(self, dt)
 	local sliderpos = gui.get_position(self.slider3)
-	local spd = 0
 	spd = (sliderpos.x - 225)
 	spd = math.floor(spd + 0.5) 
 	print(spd, "position")

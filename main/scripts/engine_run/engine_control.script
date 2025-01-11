@@ -53,19 +53,9 @@ function on_message(self, message_id, message, sender)
 		go.set ("engine#i4", "playback_rate", playback_rate - 0.125)
 	end
 	if message_id == hash("gearup") then
-		if gear >= 6 then
-			print ("warning cant go over gear 6")
-		elseif gear < 6 then
-			gear = gear + 1
-			print(gear)
-		end
+		print("gear up shifted")
 	end
 	if message_id == hash("geardown") then
-		if gear <= 0 then
-			print ("gear shifter is not equipped with reverse gear")
-		elseif gear >= 0 then
-			gear = gear - 1
-			print(gear)
-		end
+		print("gear down shifted")
 	end
 end
