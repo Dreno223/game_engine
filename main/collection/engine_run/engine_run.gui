@@ -574,8 +574,8 @@ nodes {
 }
 nodes {
   position {
-    x: 310.0
-    y: 40.0
+    x: 225.0
+    y: 135.0
   }
   size {
     x: 200.0
@@ -588,8 +588,8 @@ nodes {
 }
 nodes {
   position {
-    x: 310.0
-    y: 240.0
+    x: 225.0
+    y: 335.0
   }
   size {
     x: 200.0
@@ -602,8 +602,8 @@ nodes {
 }
 nodes {
   position {
-    x: 310.0
-    y: 440.0
+    x: 225.0
+    y: 535.0
   }
   size {
     x: 200.0
@@ -616,8 +616,8 @@ nodes {
 }
 nodes {
   position {
-    x: 310.0
-    y: 640.0
+    x: 225.0
+    y: 735.0
   }
   size {
     x: 200.0
