@@ -160,16 +160,59 @@ local function hp_slider(self, dt)
 	local sliderpos = gui.get_position(self.slider0)
 	local hp = 0
 	hp = (sliderpos.x - 225)
-	hp = math.floor((hp + 0.5) + 1) 
+	hp = math.floor(hp + 0.5) 
 	print(hp, "position")
-	hp = hp * 4
+	hp = (hp * 2.97872340426) + 100
+	hp = math.floor(hp + 0.5)
 	print(hp, "horsepower")
 	local hptext = tostring(hp)
 	gui.set_text(gui.get_node("hptext"),hptext)
+end
+
+local function rpm_slider(self, dt)
+	local sliderpos = gui.get_position(self.slider1)
+	local rpm = 0
+	rpm = (sliderpos.x - 225)
+	rpm = math.floor(rpm + 0.5) 
+	print(rpm, "position")
+	rpm = (rpm / 470 * 19000) + 1000
+	rpm = math.floor(rpm + 0.5)
+	print(rpm, "rpm")
+	local rpmtext = tostring(rpm)
+	gui.set_text(gui.get_node("rpmtext"),rpmtext)
+end
+
+local function torque_slider(self, dt)
+	local sliderpos = gui.get_position(self.slider2)
+	local tq = 0
+	tq = (sliderpos.x - 225)
+	tq = math.floor(tq + 0.5) 
+	print(tq, "position")
+	tq = (tq + 30)
+	tq = math.floor(tq + 0.5)
+	print(tq, "torque")
+	local tqtext = tostring(tq)
+	gui.set_text(gui.get_node("tqtext"),tqtext)
+end
+
+local function speed_slider(self, dt)
+	local sliderpos = gui.get_position(self.slider3)
+	local spd = 0
+	spd = (sliderpos.x - 225)
+	spd = math.floor(spd + 0.5) 
+	print(spd, "position")
+	spd = (spd + 30) 
+	spd = math.floor(spd + 0.5)
+	print(spd, "spd")
+	local spdtext = tostring(spd)
+	gui.set_text(gui.get_node("spdtext"),spdtext)
 end
 
 -- update funtion
 function update(self, dt)
 	moveSlider(self, dt)
 	hp_slider(self, dt)
+	rpm_slider(self, dt)
+	torque_slider(self, dt)
+	speed_slider(self, dt)
 end
