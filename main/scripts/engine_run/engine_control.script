@@ -59,3 +59,9 @@ function on_message(self, message_id, message, sender)
 		print("gear down shifted")
 	end
 end
+
+-- decrease engine speed to gas_idle
+-- better sound ( minimum of 1000 rpm)
+-- link constants and variables
+-- get equations 
+-- display rpm, gas pressed or not, speed, hp, and other shite
