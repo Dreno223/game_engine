@@ -1,4 +1,9 @@
 local mpos = vmath.vector3()
+-- variables for sliderpos
+local ui = 100 
+local egn = 100
+local mst = 100 
+-- input focus 
 function init (self)
 	msg.post(".", "acquire_input_focus")
 	self.slider0 = gui.get_node("slider_circle_engine")
@@ -16,19 +21,6 @@ function on_input(self, action_id, action)
 		if(gui.pick_node(texthomebt,action.x,action.y)) then
 			msg.post("loader:/loader#loader", "load_main")
 			msg.post("loader:/loader#loader", "unload_settings")
-		end
-	end
-	-- un assigned 
-	if(action_id == hash("touch") and action.released == true) then
-		local text = gui.get_node("")
-		if(gui.pick_node(text,action.x,action.y)) then
-			msg.post("loader:/loader#loader", "")
-		end
-	end
-	if(action_id == hash("touch") and action.released == true) then
-		local text = gui.get_node("")
-		if(gui.pick_node(text,action.x,action.y)) then
-			msg.post("loader:/loader#loader", "")
 		end
 	end
 	-- slider program
@@ -75,6 +67,47 @@ local function moveSlider(self, dt)
 	end
 end
 
+-- slider input
+local function egn_slider(self, dt)
+	local sliderpos = gui.get_position(self.slider0)
+	egn = (sliderpos.x - 760)
+	egn = math.floor(egn + 0.5) 
+	print(egn, "position")
+	egn = egn / 9.4
+	egn = math.floor(egn + 0.5)
+	print(egn, "egn")
+	local egntext = tostring(egn)
+	gui.set_text(gui.get_node("egn_text"),egntext)
+end
+
+local function ui_slider(self, dt)
+	local sliderpos = gui.get_position(self.slider1)
+	ui = (sliderpos.x - 760)
+	ui = math.floor(ui + 0.5) 
+	print(ui, "position")
+	ui = ui / 9.4
+	ui = math.floor(ui + 0.5)
+	print(ui, "ui")
+	local uitext = tostring(ui)
+	gui.set_text(gui.get_node("ui_text"),uitext)
+end
+
+local function mst_slider(self, dt)
+	local sliderpos = gui.get_position(self.slider2)
+	mst = (sliderpos.x - 760)
+	mst = math.floor(mst + 0.5) 
+	print(mst, "position")
+	mst = mst / 9.4
+	mst = math.floor(mst + 0.5)
+	print(mst, "mst")
+	local msttext = tostring(mst)
+	gui.set_text(gui.get_node("mst_text"),msttext)
+end
+
+
 function update(self, dt)
 	moveSlider(self, dt)
+	egn_slider(self, dt)
+	ui_slider(self, dt)
+	mst_slider(self, dt)
 end

@@ -231,6 +231,63 @@ nodes {
   inherit_alpha: true
   size_mode: SIZE_MODE_AUTO
 }
+nodes {
+  position {
+    x: 250.0
+    y: 675.0
+  }
+  scale {
+    x: 2.0
+    y: 2.0
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  type: TYPE_TEXT
+  font: "Comic Sans MS 400"
+  id: "egn_text"
+  layer: "layer_2"
+  inherit_alpha: true
+}
+nodes {
+  position {
+    x: 250.0
+    y: 475.0
+  }
+  scale {
+    x: 2.0
+    y: 2.0
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  type: TYPE_TEXT
+  font: "Comic Sans MS 400"
+  id: "ui_text"
+  layer: "layer_2"
+  inherit_alpha: true
+}
+nodes {
+  position {
+    x: 250.0
+    y: 275.0
+  }
+  scale {
+    x: 2.0
+    y: 2.0
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  type: TYPE_TEXT
+  font: "Comic Sans MS 400"
+  id: "mst_text"
+  layer: "layer_2"
+  inherit_alpha: true
+}
 layers {
   name: "layer_0"
 }
