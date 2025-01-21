@@ -222,9 +222,32 @@ local function speed_slider(self, dt)
 	local spdtext = tostring(spd)
 	gui.set_text(gui.get_node("spdtext"),spdtext)
 end
-
+-- gear function
+local function gear_sys (self, dt)
+	msg.post("gr", "enable")
+	msg.post("gr1", "disable")
+	msg.post("gr2", "disable")
+	msg.post("gr3", "disable")
+	msg.post("gr4", "disable")
+	msg.post("gr5", "disable")
+	msg.post("gr6", "disable")
+	if gear == 1 then
+		msg.post(gr1, "enable")
+	elseif gear == 2 then
+		msg.post(gr2, "enable")
+	elseif gear == 3 then
+		msg.post(gr3, "enable")
+	elseif gear == 4 then
+		msg.post(gr4, "enable")
+	elseif gear == 5 then
+		msg.post(gr5, "enable")
+	elseif gear == 6 then
+		msg.post(gr6, "enable")
+	end
+end
 -- update funtion
 function update(self, dt)
+	gear_sys(self,dt)
 	moveSlider(self, dt)
 	hp_slider(self, dt)
 	rpm_slider(self, dt)
