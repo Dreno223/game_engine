@@ -628,6 +628,141 @@ nodes {
   id: "spdtext"
   inherit_alpha: true
 }
+nodes {
+  position {
+    x: 1010.0
+    y: 300.0
+  }
+  scale {
+    x: 0.25
+    y: 0.25
+  }
+  type: TYPE_BOX
+  texture: "assetsGraphical/gear n"
+  id: "gr"
+  layer: "layer_1"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+}
+nodes {
+  position {
+    x: 1010.0
+    y: 300.0
+  }
+  scale {
+    x: 0.25
+    y: 0.25
+  }
+  type: TYPE_BOX
+  texture: "assetsGraphical/gear 1"
+  id: "gr1"
+  layer: "layer_1"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+  visible: false
+}
+nodes {
+  position {
+    x: 1010.0
+    y: 300.0
+  }
+  scale {
+    x: 0.25
+    y: 0.25
+  }
+  type: TYPE_BOX
+  texture: "assetsGraphical/gear 2"
+  id: "gr2"
+  layer: "layer_1"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+  visible: false
+}
+nodes {
+  position {
+    x: 1010.0
+    y: 300.0
+  }
+  scale {
+    x: 0.25
+    y: 0.25
+  }
+  type: TYPE_BOX
+  texture: "assetsGraphical/gear 3"
+  id: "gr3"
+  layer: "layer_1"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+  visible: false
+}
+nodes {
+  position {
+    x: 1010.0
+    y: 300.0
+  }
+  scale {
+    x: 0.25
+    y: 0.25
+  }
+  type: TYPE_BOX
+  texture: "assetsGraphical/gear 4"
+  id: "gr4"
+  layer: "layer_1"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+  visible: false
+}
+nodes {
+  position {
+    x: 1010.0
+    y: 300.0
+  }
+  scale {
+    x: 0.25
+    y: 0.25
+  }
+  type: TYPE_BOX
+  texture: "assetsGraphical/gear 5"
+  id: "gr5"
+  layer: "layer_1"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+  visible: false
+}
+nodes {
+  position {
+    x: 1010.0
+    y: 300.0
+  }
+  scale {
+    x: 0.25
+    y: 0.25
+  }
+  type: TYPE_BOX
+  texture: "assetsGraphical/gear 6"
+  id: "gr6"
+  layer: "layer_1"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+  visible: false
+}
+nodes {
+  position {
+    x: 1010.0
+    y: 300.0
+  }
+  scale {
+    x: 0.25
+    y: 0.25
+  }
+  type: TYPE_BOX
+  texture: "assetsGraphical/gear 7"
+  id: "gr7"
+  layer: "layer_1"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+  visible: false
+}
 layers {
   name: "layer_0"
 }

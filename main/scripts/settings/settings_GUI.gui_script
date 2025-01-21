@@ -1,8 +1,8 @@
 local mpos = vmath.vector3()
 -- variables for sliderpos
-local ui = 100 
-local egn = 100
-local mst = 100 
+local ui_vol = 0
+local egn_vol = 0
+local mst_vol = 0
 -- input focus 
 function init (self)
 	msg.post(".", "acquire_input_focus")
@@ -71,11 +71,10 @@ end
 local function egn_slider(self, dt)
 	local sliderpos = gui.get_position(self.slider0)
 	egn = (sliderpos.x - 760)
-	egn = math.floor(egn + 0.5) 
-	print(egn, "position")
 	egn = egn / 9.4
 	egn = math.floor(egn + 0.5)
-	print(egn, "egn")
+	egn_vol = egn / 100
+	msg.post("engine_control", "engine_vol", {egn_vol = egn_vol}) -- sound volume slider
 	local egntext = tostring(egn)
 	gui.set_text(gui.get_node("egn_text"),egntext)
 end
@@ -83,11 +82,9 @@ end
 local function ui_slider(self, dt)
 	local sliderpos = gui.get_position(self.slider1)
 	ui = (sliderpos.x - 760)
-	ui = math.floor(ui + 0.5) 
-	print(ui, "position")
 	ui = ui / 9.4
 	ui = math.floor(ui + 0.5)
-	print(ui, "ui")
+	ui_vol = ui / 100
 	local uitext = tostring(ui)
 	gui.set_text(gui.get_node("ui_text"),uitext)
 end
@@ -95,11 +92,9 @@ end
 local function mst_slider(self, dt)
 	local sliderpos = gui.get_position(self.slider2)
 	mst = (sliderpos.x - 760)
-	mst = math.floor(mst + 0.5) 
-	print(mst, "position")
 	mst = mst / 9.4
 	mst = math.floor(mst + 0.5)
-	print(mst, "mst")
+	mst_vol = mst / 100
 	local msttext = tostring(mst)
 	gui.set_text(gui.get_node("mst_text"),msttext)
 end
