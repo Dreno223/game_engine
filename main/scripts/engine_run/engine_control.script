@@ -2,9 +2,9 @@
 function init (self)
 	msg.post(".", "acquire_input_focus")
 	-- sound engine set
-	local gain = go.get("engine#engine_sound_1", "gain")
-	local speed = go.get("engine#engine_sound_1", "speed")
-	go.set("engine#engine_sound_1", "speed", speed * 0)
+	local gain = go.get("engine#engine_sound", "gain")
+	local speed = go.get("engine#engine_sound", "speed")
+	go.set("engine#engine_sound", "speed", speed * 0)
 	local playback_rate = go.get("engine#i4", "playback_rate")
 	go.set ("engine#i4", "playback_rate", playback_rate * 0)
 end
@@ -24,32 +24,48 @@ local tire_D = 18
 -- on messege
 function on_message(self, message_id, message, sender)
 	if message_id == hash("start") then
-		local speed = go.get("engine#engine_sound_1", "speed")
-		go.set("engine#engine_sound_1", "speed", speed + 0.5)
+		local speed = go.get("engine#engine_sound", "speed")
+		go.set("engine#engine_sound", "speed", speed + 0.5)
 		local playback_rate = go.get("engine#i4", "playback_rate")
 		go.set ("engine#i4", "playback_rate", playback_rate + 1)
 	end
 	if message_id == hash("stop") then
-		local speed = go.get("engine#engine_sound_1", "speed")
-		go.set("engine#engine_sound_1", "speed", speed * 0)
+		local speed = go.get("engine#engine_sound", "speed")
+		go.set("engine#engine_sound", "speed", speed * 0)
 		local playback_rate = go.get("engine#i4", "playback_rate")
 		go.set ("engine#i4", "playback_rate", playback_rate * 0)
 	end
+
+	-- increasing and decreasing gas algorithms
 	if message_id == hash("gas_increase") then
-		local speed = go.get("engine#engine_sound_1", "speed")
-		go.set("engine#engine_sound_1", "speed", speed + 0.1)
+		local speed = go.get("engine#engine_sound", "speed")
 		local playback_rate = go.get("engine#i4", "playback_rate")
-		go.set ("engine#i4", "playback_rate", playback_rate + 0.25)
+		if playback_rate < 10 then
+			go.set ("engine#i4", "playback_rate", playback_rate + 0.25)
+			go.set("engine#engine_sound", "speed", speed + 0.13)
+		else
+			go.set ("engine#i4", "playback_rate", playback_rate + 0)
+			go.set("engine#engine_sound", "speed", speed + 0)
+		end
+		print(speed)
+		print(playback_rate)
 	end
 	if message_id == hash("gas_decrease") then
-		local speed = go.get("engine#engine_sound_1", "speed")
-		go.set("engine#engine_sound_1", "speed", (speed - 0.1))
+		local speed = go.get("engine#engine_sound", "speed")
 		local playback_rate = go.get("engine#i4", "playback_rate")
-		go.set ("engine#i4", "playback_rate", playback_rate - 0.25)
+		if playback_rate > 0.76 then
+			go.set ("engine#i4", "playback_rate", playback_rate - 0.25)
+			go.set("engine#engine_sound", "speed", (speed - 0.13))
+		else
+			go.set ("engine#i4", "playback_rate", playback_rate - 0)
+			go.set("engine#engine_sound", "speed", (speed - 0))
+		end
+		print(speed)
+		print(playback_rate)
 	end
 	if message_id == hash("gas_idle") then
-		local speed = go.get("engine#engine_sound_1", "speed")
-		go.set("engine#engine_sound_1", "speed", (speed - 0.05))
+		local speed = go.get("engine#engine_sound", "speed")
+		go.set("engine#engine_sound", "speed", (speed - 0.05))
 		local playback_rate = go.get("engine#i4", "playback_rate")
 		go.set ("engine#i4", "playback_rate", playback_rate - 0.125)
 	end
@@ -61,7 +77,7 @@ function on_message(self, message_id, message, sender)
 	end
 	if message_id == hash("engine_vol") then
 		local engine_volume = message.engine_vol
-		go.set("engine#engine_sound_1", "gain", (gain - 0) + engine_volume)
+		go.set("engine#engine_sound", "gain", (gain - 0) + engine_volume)
 	end
 end
 
