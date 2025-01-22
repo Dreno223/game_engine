@@ -179,10 +179,10 @@ local function hp_slider(self, dt)
 	local sliderpos = gui.get_position(self.slider0)
 	hp = (sliderpos.x - 225)
 	hp = math.floor(hp + 0.5) 
-	print(hp, "position")
+
 	hp = (hp * 2.97872340426) + 100
 	hp = math.floor(hp + 0.5)
-	print(hp, "horsepower")
+
 	local hptext = tostring(hp)
 	gui.set_text(gui.get_node("hptext"),hptext)
 end
@@ -191,10 +191,10 @@ local function rpm_slider(self, dt)
 	local sliderpos = gui.get_position(self.slider1)
 	rpm = (sliderpos.x - 225)
 	rpm = math.floor(rpm + 0.5) 
-	print(rpm, "position")
-	rpm = (rpm / 470 * 19000) + 1000
+
+	rpm = (rpm / 470 * 9000) + 1000
 	rpm = math.floor(rpm + 0.5)
-	print(rpm, "rpm")
+
 	local rpmtext = tostring(rpm)
 	gui.set_text(gui.get_node("rpmtext"),rpmtext)
 end
@@ -203,10 +203,10 @@ local function torque_slider(self, dt)
 	local sliderpos = gui.get_position(self.slider2)
 	tq = (sliderpos.x - 225)
 	tq = math.floor(tq + 0.5) 
-	print(tq, "position")
+
 	tq = (tq + 30)
 	tq = math.floor(tq + 0.5)
-	print(tq, "torque")
+
 	local tqtext = tostring(tq)
 	gui.set_text(gui.get_node("tqtext"),tqtext)
 end
@@ -215,34 +215,44 @@ local function speed_slider(self, dt)
 	local sliderpos = gui.get_position(self.slider3)
 	spd = (sliderpos.x - 225)
 	spd = math.floor(spd + 0.5) 
-	print(spd, "position")
+
 	spd = (spd + 30) 
 	spd = math.floor(spd + 0.5)
-	print(spd, "spd")
+
 	local spdtext = tostring(spd)
 	gui.set_text(gui.get_node("spdtext"),spdtext)
 end
 -- gear function
+
 local function gear_sys (self, dt)
-	msg.post("gr", "enable")
-	msg.post("gr1", "disable")
-	msg.post("gr2", "disable")
-	msg.post("gr3", "disable")
-	msg.post("gr4", "disable")
-	msg.post("gr5", "disable")
-	msg.post("gr6", "disable")
-	if gear == 1 then
-		msg.post(gr1, "enable")
+	local nodegr = gui.get_node ("gr")
+	local nodegr1= gui.get_node ("gr1")
+	local nodegr2= gui.get_node ("gr2")
+	local nodegr3= gui.get_node ("gr3")
+	local nodegr4 = gui.get_node ("gr4")
+	local nodegr5 = gui.get_node ("gr5")
+	local nodegr6 = gui.get_node ("gr6")
+	gui.set_enabled(nodegr, false)
+	gui.set_enabled(nodegr1, false)
+	gui.set_enabled(nodegr2, false)
+	gui.set_enabled(nodegr3, false)
+	gui.set_enabled(nodegr4, false)
+	gui.set_enabled(nodegr5, false)
+	gui.set_enabled(nodegr6, false)
+	if gear == 0 then
+		gui.set_enabled(nodegr, true)
+	elseif gear == 1 then
+		gui.set_enabled(nodegr1, true)
 	elseif gear == 2 then
-		msg.post(gr2, "enable")
+		gui.set_enabled(nodegr2, true)
 	elseif gear == 3 then
-		msg.post(gr3, "enable")
+		gui.set_enabled(nodegr3, true)
 	elseif gear == 4 then
-		msg.post(gr4, "enable")
+		gui.set_enabled(nodegr4, true)
 	elseif gear == 5 then
-		msg.post(gr5, "enable")
+		gui.set_enabled(nodegr5, true)
 	elseif gear == 6 then
-		msg.post(gr6, "enable")
+		gui.set_enabled(nodegr6, true)
 	end
 end
 -- update funtion
