@@ -43,9 +43,12 @@ function on_message(self, message_id, message, sender)
 		if playback_rate < 10 then
 			go.set ("engine#i4", "playback_rate", playback_rate + 0.25)
 			go.set("engine#engine_sound", "speed", speed + 0.13)
+		elseif playback_rate == 10 then
+			go.set ("engine#i4", "playback_rate", playback_rate - 0.9)
+			go.set("engine#engine_sound", "speed", speed - 0.468)
 		else
-			go.set ("engine#i4", "playback_rate", playback_rate + 0)
-			go.set("engine#engine_sound", "speed", speed + 0)
+			go.set ("engine#i4", "playback_rate", playback_rate - 0)
+			go.set("engine#engine_sound", "speed", speed - 0)
 		end
 		print(speed)
 		print(playback_rate)
