@@ -172,7 +172,9 @@ local function moveSlider(self, dt)
 		end
 	end
 end
-
+-- algorithmsfor hp, rpm,torque, and speed
+function on_message(self, message_id, message, sender)
+end
 -- slider input 
 local function hp_slider(self, dt)
 	local sliderpos = gui.get_position(self.slider0)
@@ -184,6 +186,8 @@ local function hp_slider(self, dt)
 
 	local hptext = tostring(hp)
 	gui.set_text(gui.get_node("hptext"),hptext)
+
+	msg.post("/engine#engine_control", "maxhp",{ massege = hp})
 end
 
 local function rpm_slider(self, dt)
@@ -196,6 +200,8 @@ local function rpm_slider(self, dt)
 
 	local rpmtext = tostring(rpm)
 	gui.set_text(gui.get_node("rpmtext"),rpmtext)
+
+	msg.post("/engine#engine_control", "maxrpm",{ massege = rpm})
 end
 
 local function torque_slider(self, dt)
@@ -208,6 +214,8 @@ local function torque_slider(self, dt)
 
 	local tqtext = tostring(tq)
 	gui.set_text(gui.get_node("tqtext"),tqtext)
+
+	msg.post("/engine#engine_control", "maxtorque",{ massege = tq})
 end
 
 local function speed_slider(self, dt)
@@ -220,6 +228,8 @@ local function speed_slider(self, dt)
 
 	local spdtext = tostring(spd)
 	gui.set_text(gui.get_node("spdtext"),spdtext)
+
+	msg.post("/engine#engine_control", "max_speed",{ massege = spd})
 end
 -- gear function
 

@@ -74,7 +74,7 @@ local function egn_slider(self, dt)
 	egn = egn / 9.4
 	egn = math.floor(egn + 0.5)
 	egn_vol = egn / 100
-	msg.post("engine_control", "engine_vol", {egn_vol = egn_vol}) -- sound volume slider
+	msg.post("engine_control", "egn_vol", {egn_vol = egn_vol}) -- sound volume slider
 	local egntext = tostring(egn)
 	gui.set_text(gui.get_node("egn_text"),egntext)
 end
