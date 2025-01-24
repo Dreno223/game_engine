@@ -18,7 +18,7 @@ local dyn_torque = 0
 -- constants
 local torque = 500
 local min_rpm = 500
-local max_rpm = 20000
+local max_rpm = 9000
 local tire_D = 18 
 
 -- on messege

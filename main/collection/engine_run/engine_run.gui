@@ -510,7 +510,7 @@ nodes {
 }
 nodes {
   position {
-    x: 225.0
+    x: 695.0
     y: 100.0
   }
   scale {
@@ -526,7 +526,7 @@ nodes {
 }
 nodes {
   position {
-    x: 225.0
+    x: 694.5
     y: 300.0
   }
   scale {
@@ -542,7 +542,7 @@ nodes {
 }
 nodes {
   position {
-    x: 225.0
+    x: 695.0
     y: 500.0
   }
   scale {
@@ -558,7 +558,7 @@ nodes {
 }
 nodes {
   position {
-    x: 225.0
+    x: 695.0
     y: 700.0
   }
   scale {
@@ -756,6 +756,158 @@ nodes {
   inherit_alpha: true
   size_mode: SIZE_MODE_AUTO
   visible: false
+}
+nodes {
+  position {
+    x: 450.0
+    y: 735.0
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  type: TYPE_TEXT
+  text: "max:"
+  font: "Comic Sans MS 400"
+  id: "maxtext"
+  inherit_alpha: true
+}
+nodes {
+  position {
+    x: 450.0
+    y: 535.0
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  type: TYPE_TEXT
+  text: "max:"
+  font: "Comic Sans MS 400"
+  id: "maxtext1"
+  inherit_alpha: true
+}
+nodes {
+  position {
+    x: 450.0
+    y: 335.0
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  type: TYPE_TEXT
+  text: "max:"
+  font: "Comic Sans MS 400"
+  id: "maxtext2"
+  inherit_alpha: true
+}
+nodes {
+  position {
+    x: 450.0
+    y: 135.0
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  type: TYPE_TEXT
+  text: "max:"
+  font: "Comic Sans MS 400"
+  id: "maxtext3"
+  inherit_alpha: true
+}
+nodes {
+  position {
+    x: 600.0
+    y: 735.0
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  type: TYPE_TEXT
+  font: "Comic Sans MS 400"
+  id: "maxspdtxt"
+  inherit_alpha: true
+}
+nodes {
+  position {
+    x: 600.0
+    y: 535.0
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  type: TYPE_TEXT
+  font: "Comic Sans MS 400"
+  id: "maxtqtxt"
+  inherit_alpha: true
+}
+nodes {
+  position {
+    x: 600.0
+    y: 335.0
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  type: TYPE_TEXT
+  font: "Comic Sans MS 400"
+  id: "maxrpmtxt"
+  inherit_alpha: true
+}
+nodes {
+  position {
+    x: 600.0
+    y: 135.0
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  type: TYPE_TEXT
+  font: "Comic Sans MS 400"
+  id: "maxhptxt"
+  inherit_alpha: true
+}
+nodes {
+  position {
+    x: 1423.0
+    y: 828.0
+  }
+  scale {
+    x: 2.0
+    y: 2.0
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  type: TYPE_TEXT
+  text: "modified 911"
+  font: "Comic Sans MS 400"
+  id: "modified 911"
+  layer: "layer_5"
+  inherit_alpha: true
+}
+nodes {
+  position {
+    x: 309.0
+    y: 24.0
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  type: TYPE_TEXT
+  text: "caution, for realistic simulation, please move the slider to the designated max number"
+  font: "Comic Sans MS 400"
+  id: "caution, for realistic simulation, please move the slider to the designated max number"
+  layer: "layer_5"
+  inherit_alpha: true
 }
 layers {
   name: "layer_0"
