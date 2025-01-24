@@ -1,3 +1,7 @@
+local go_idle = false
+-- timer
+local timer_active = false
+local timer_id = nil
 -- input focus
 function init (self)
 	msg.post(".", "acquire_input_focus")
@@ -21,13 +25,16 @@ local min_rpm = 500
 local max_rpm = 9000
 local tire_D = 18 
 
+-- idle 5 is equal to 600 rpm if its 1000 rpm it would be 8.333333333333333333
+local idle = 5
+
 -- on messege
 function on_message(self, message_id, message, sender)
 	if message_id == hash("start") then
 		local speed = go.get("engine#engine_sound", "speed")
-		go.set("engine#engine_sound", "speed", speed + 0.5)
+		go.set("engine#engine_sound", "speed", speed + 1)
 		local playback_rate = go.get("engine#i4", "playback_rate")
-		go.set ("engine#i4", "playback_rate", playback_rate + 1)
+		go.set ("engine#i4", "playback_rate", playback_rate + idle)
 	end
 	if message_id == hash("stop") then
 		local speed = go.get("engine#engine_sound", "speed")
@@ -40,12 +47,13 @@ function on_message(self, message_id, message, sender)
 	if message_id == hash("gas_increase") then
 		local speed = go.get("engine#engine_sound", "speed")
 		local playback_rate = go.get("engine#i4", "playback_rate")
-		if playback_rate < 10 then
-			go.set ("engine#i4", "playback_rate", playback_rate + 0.25)
-			go.set("engine#engine_sound", "speed", speed + 0.13)
-		elseif playback_rate == 10 then
-			go.set ("engine#i4", "playback_rate", playback_rate - 0.9)
-			go.set("engine#engine_sound", "speed", speed - 0.468)
+		if playback_rate < 75 then
+			go.set ("engine#i4", "playback_rate", playback_rate + 0.025)
+			go.set("engine#engine_sound", "speed", speed + 0.013)
+		elseif playback_rate >= 75 then
+			go.set ("engine#i4", "playback_rate", playback_rate - 0.09)
+			go.set("engine#engine_sound", "speed", speed - 0.0468)
+			back_idle = true
 		else
 			go.set ("engine#i4", "playback_rate", playback_rate - 0)
 			go.set("engine#engine_sound", "speed", speed - 0)
@@ -56,21 +64,15 @@ function on_message(self, message_id, message, sender)
 	if message_id == hash("gas_decrease") then
 		local speed = go.get("engine#engine_sound", "speed")
 		local playback_rate = go.get("engine#i4", "playback_rate")
-		if playback_rate > 0.76 then
-			go.set ("engine#i4", "playback_rate", playback_rate - 0.25)
-			go.set("engine#engine_sound", "speed", (speed - 0.13))
+		if playback_rate > 4.565 then
+			go.set ("engine#i4", "playback_rate", playback_rate - 0.025)
+			go.set("engine#engine_sound", "speed", (speed - 0.013))
 		else
 			go.set ("engine#i4", "playback_rate", playback_rate - 0)
 			go.set("engine#engine_sound", "speed", (speed - 0))
 		end
 		print(speed)
 		print(playback_rate)
-	end
-	if message_id == hash("gas_idle") then
-		local speed = go.get("engine#engine_sound", "speed")
-		go.set("engine#engine_sound", "speed", (speed - 0.05))
-		local playback_rate = go.get("engine#i4", "playback_rate")
-		go.set ("engine#i4", "playback_rate", playback_rate - 0.125)
 	end
 	if message_id == hash("gearup") then
 		print("gear up shifted")
@@ -82,10 +84,38 @@ function on_message(self, message_id, message, sender)
 		local engine_volume = message.engine_vol
 		go.set("engine#engine_sound", "gain", (gain - 0) + engine_volume)
 	end
+	if message_id == hash("gas_idle") then
+		go_idle = true
+		print(go_idle)
+	elseif message_id == hash("gas_idle_n") then
+		go_idle = false
+		print(go_idle)
+	end
 end
 
+--local function idle_engine(self, dt)
+	--local speed = go.get("engine#engine_sound", "speed")
+	--local playback_rate = go.get("engine#i4", "playback_rate")
+	--if playback_rate > idle then
+		--if go_idle == true then
+--			local timer_id = timer.delay(0.01, true, function()
+----				go.set ("engine#i4", "playback_rate", playback_rate - 0.006)
+---				go.set("engine#engine_sound", "speed", (speed - 0.00325))
+---			end)
+---		elseif playback_rate <= idle then
+--			go.set ("engine#i4", "playback_rate", playback_rate + 0)
+---			go.set("engine#engine_sound", "speed", (speed + 0))
+--			go_idle = false
+----			timer.cancel(timer_id)
+----			timer_id = nil
+--			timer_active = false
+---		end
+----	end
+--	print(speed)
+--	print(playback_rate)
+--end
+
+---	idle_engine(self, dt)
+--end
+
 -- decrease engine speed to gas_idle
--- better sound ( minimum of 1000 rpm)
--- link constants and variables
--- get equations 
--- display rpm, gas pressed or not, speed, hp, and other shite
