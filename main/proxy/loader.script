@@ -16,7 +16,7 @@ local function unload_engine_run(self)
 	msg.post("loader#engine_run", "unload")
 end
 
-local function load_main(self) 
+local function load_main(self)
 	msg.post("loader#main", "load")
 	msg.post("loader#main", "enable")
 end

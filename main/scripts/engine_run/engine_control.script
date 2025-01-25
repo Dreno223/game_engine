@@ -21,8 +21,7 @@ local dyn_torque = 0
 
 -- constants
 local torque = 500
-local min_rpm = 500
-local max_rpm = 9000
+local max_rpm = 0
 local tire_D = 18 
 
 -- idle 5 is equal to 600 rpm if its 1000 rpm it would be 8.333333333333333333

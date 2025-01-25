@@ -584,6 +584,7 @@ nodes {
   type: TYPE_TEXT
   font: "Comic Sans MS 400"
   id: "hptext"
+  layer: "layer_1"
   inherit_alpha: true
 }
 nodes {
@@ -598,6 +599,7 @@ nodes {
   type: TYPE_TEXT
   font: "Comic Sans MS 400"
   id: "rpmtext"
+  layer: "layer_1"
   inherit_alpha: true
 }
 nodes {
@@ -612,6 +614,7 @@ nodes {
   type: TYPE_TEXT
   font: "Comic Sans MS 400"
   id: "tqtext"
+  layer: "layer_1"
   inherit_alpha: true
 }
 nodes {
@@ -626,6 +629,7 @@ nodes {
   type: TYPE_TEXT
   font: "Comic Sans MS 400"
   id: "spdtext"
+  layer: "layer_1"
   inherit_alpha: true
 }
 nodes {
@@ -770,6 +774,7 @@ nodes {
   text: "max:"
   font: "Comic Sans MS 400"
   id: "maxtext"
+  layer: "layer_1"
   inherit_alpha: true
 }
 nodes {
@@ -785,6 +790,7 @@ nodes {
   text: "max:"
   font: "Comic Sans MS 400"
   id: "maxtext1"
+  layer: "layer_1"
   inherit_alpha: true
 }
 nodes {
@@ -800,6 +806,7 @@ nodes {
   text: "max:"
   font: "Comic Sans MS 400"
   id: "maxtext2"
+  layer: "layer_1"
   inherit_alpha: true
 }
 nodes {
@@ -815,6 +822,7 @@ nodes {
   text: "max:"
   font: "Comic Sans MS 400"
   id: "maxtext3"
+  layer: "layer_1"
   inherit_alpha: true
 }
 nodes {
@@ -829,6 +837,7 @@ nodes {
   type: TYPE_TEXT
   font: "Comic Sans MS 400"
   id: "maxspdtxt"
+  layer: "layer_1"
   inherit_alpha: true
 }
 nodes {
@@ -843,6 +852,7 @@ nodes {
   type: TYPE_TEXT
   font: "Comic Sans MS 400"
   id: "maxtqtxt"
+  layer: "layer_1"
   inherit_alpha: true
 }
 nodes {
@@ -857,6 +867,7 @@ nodes {
   type: TYPE_TEXT
   font: "Comic Sans MS 400"
   id: "maxrpmtxt"
+  layer: "layer_1"
   inherit_alpha: true
 }
 nodes {
@@ -871,11 +882,12 @@ nodes {
   type: TYPE_TEXT
   font: "Comic Sans MS 400"
   id: "maxhptxt"
+  layer: "layer_1"
   inherit_alpha: true
 }
 nodes {
   position {
-    x: 1423.0
+    x: 1390.0
     y: 828.0
   }
   scale {
@@ -887,9 +899,9 @@ nodes {
     y: 100.0
   }
   type: TYPE_TEXT
-  text: "modified 911"
+  text: "modified Porche 911 gt"
   font: "Comic Sans MS 400"
-  id: "modified 911"
+  id: "modified Porche 911 gt"
   layer: "layer_5"
   inherit_alpha: true
 }
@@ -903,10 +915,50 @@ nodes {
     y: 100.0
   }
   type: TYPE_TEXT
-  text: "caution, for realistic simulation, please move the slider to the designated max number"
+  text: "caution, for realistic simulation, please move the slider to under the max number"
   font: "Comic Sans MS 400"
-  id: "caution, for realistic simulation, please move the slider to the designated max number"
+  id: "caution, for realistic simulation, please move the slider to under the max number"
   layer: "layer_5"
+  inherit_alpha: true
+}
+nodes {
+  position {
+    x: 1602.0
+    y: 796.0
+  }
+  scale {
+    x: 2.0
+    y: 2.0
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  type: TYPE_TEXT
+  text: "speed"
+  font: "Comic Sans MS 400"
+  id: "crt_spd"
+  layer: "layer_1"
+  inherit_alpha: true
+}
+nodes {
+  position {
+    x: 1602.0
+    y: 701.0
+  }
+  scale {
+    x: 2.0
+    y: 2.0
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  type: TYPE_TEXT
+  text: "speed"
+  font: "Comic Sans MS 400"
+  id: "crt_spd1"
+  layer: "layer_1"
   inherit_alpha: true
 }
 layers {

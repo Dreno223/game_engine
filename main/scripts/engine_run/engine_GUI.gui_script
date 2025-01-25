@@ -269,14 +269,14 @@ end
 
 local function speed_slider(self, dt)
 	local sliderpos = gui.get_position(self.slider3)
-	spd = (sliderpos.x - 225)+ 30
+	spd = (sliderpos.x - 225) / 470 * 228
 	spd = math.floor(spd + 0.5)
-
-	local spdtext = tostring(spd)
-	gui.set_text(gui.get_node("spdtext"),spdtext)
 
 	msg.post("/engine#engine_control", "max_speed",{ massege = spd})
 	recalculate_values(self, "hp", "rpm", "tq", "spd")
+
+	local spdtext = tostring(spd)
+	gui.set_text(gui.get_node("spdtext"),spdtext)
 end
 
 ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- 
