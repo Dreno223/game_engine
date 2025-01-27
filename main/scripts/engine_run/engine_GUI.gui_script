@@ -107,6 +107,7 @@ function on_input(self, action_id, action)
 	if gui.pick_node(self.brake, action.x, action.y) then
 		if action.pressed then
 			timer_id = timer.delay(0.01, true, function()
+				gas_idle = false
 				msg.post("engine#engine_control", "gas_decrease")
 				msg.post("engine#engine_control", "gas_idle_n")
 			end)
