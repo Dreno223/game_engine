@@ -47,16 +47,13 @@ function on_message(self, message_id, message, sender)
 		local speed = go.get("engine#engine_sound", "speed")
 		local playback_rate = go.get("engine#i4", "playback_rate")
 		if playback_rate < 75 then
-			go.set ("engine#i4", "playback_rate", playback_rate + 0.025)
-			go.set("engine#engine_sound", "speed", speed + 0.013)
+			go.set ("engine#i4", "playback_rate", playback_rate + 1.2)
+			go.set("engine#engine_sound", "speed", speed + 0.066)
 			go_idle = false
 		elseif playback_rate >= 75 then
-			go.set ("engine#i4", "playback_rate", playback_rate - 0.09)
-			go.set("engine#engine_sound", "speed", speed - 0.0468)
-			go_idle = false
-		else
 			go.set ("engine#i4", "playback_rate", playback_rate - 0)
 			go.set("engine#engine_sound", "speed", speed - 0)
+			go_idle = false
 		end
 		print(speed)
 		print(playback_rate)
@@ -65,8 +62,8 @@ function on_message(self, message_id, message, sender)
 		local speed = go.get("engine#engine_sound", "speed")
 		local playback_rate = go.get("engine#i4", "playback_rate")
 		if playback_rate > 4.565 then
-			go.set ("engine#i4", "playback_rate", playback_rate - 0.025)
-			go.set("engine#engine_sound", "speed", (speed - 0.013))
+			go.set ("engine#i4", "playback_rate", playback_rate - 0.8)
+			go.set("engine#engine_sound", "speed", (speed - 0.044))
 			go_idle = false
 		else
 			go.set ("engine#i4", "playback_rate", playback_rate - 0)
@@ -96,30 +93,24 @@ function on_message(self, message_id, message, sender)
 end
 
 local function idle_engine(self, dt)
-	if go_idle == true then
+	if go_idle then
 		local speed = go.get("engine#engine_sound", "speed")
 		local playback_rate = go.get("engine#i4", "playback_rate")
+
+		-- Gradually reduce speed when idle
 		if playback_rate > idle then
-			local timer_id = timer.delay(0.01, true, function()
-				go.set ("engine#i4", "playback_rate", playback_rate - 0.006)
-				go.set("engine#engine_sound", "speed", (speed - 0.00325))
-			end)
-		elseif playback_rate <= idle then
-			go_idle = false
-			timer.cancel(timer_id)
-			timer_id = nil
-			timer_active = false
+			go.set("engine#i4", "playback_rate", playback_rate - 0.5)
+			go.set("engine#engine_sound", "speed", speed - 0.0275)
+		else
+			go_idle = false -- Stop idle process when playback rate reaches idle
 		end
-	elseif go_idle == false then
-		go_idle = false
-		timer.cancel(timer_id)
-		timer_id = nil
-		timer_active = false
 	end
 end
 
 function update(self, dt)
-	idle_engine(self, dt)
+	if go_idle == true then
+		idle_engine(self, dt) -- Only adjust idle when it's necessary (not during active gas input)
+	end
 end
 
 -- decrease engine speed to gas_idle
