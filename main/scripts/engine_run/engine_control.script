@@ -101,6 +101,8 @@ local function idle_engine(self, dt)
 		if playback_rate > idle then
 			go.set("engine#i4", "playback_rate", playback_rate - 0.5)
 			go.set("engine#engine_sound", "speed", speed - 0.0275)
+			print(speed)
+			print(playback_rate)
 		else
 			go_idle = false -- Stop idle process when playback rate reaches idle
 		end
