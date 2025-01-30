@@ -74,10 +74,22 @@ function on_message(self, message_id, message, sender)
 		print(playback_rate)
 	end
 	if message_id == hash("gearup") then
-		print("gear up shifted")
+		if gear >= 6 then
+			print ("warning cant go over gear 6")
+		elseif gear < 6 then
+			gear = gear + 1
+			print("gear up shifted")
+			print(gear)
+		end
 	end
 	if message_id == hash("geardown") then
-		print("gear down shifted")
+		if gear <= 0 then
+			print ("gear shifter is not equipped with reverse gear")
+		elseif gear >= 0 then
+			gear = gear - 1
+			print("gear down shifted")
+			print(gear)
+		end
 	end
 	if message_id == hash("engine_vol") then
 		local engine_volume = message.engine_vol
@@ -101,8 +113,9 @@ local function idle_engine(self, dt)
 		if playback_rate > idle then
 			go.set("engine#i4", "playback_rate", playback_rate - 0.5)
 			go.set("engine#engine_sound", "speed", speed - 0.0275)
-			print(speed)
-			print(playback_rate)
+		elseif playback_rate < idle then
+			go.set("engine#i4", "playback_rate", playback_rate + 0.5)
+			go.set("engine#engine_sound", "speed", speed + 0.0275)
 		else
 			go_idle = false -- Stop idle process when playback rate reaches idle
 		end
