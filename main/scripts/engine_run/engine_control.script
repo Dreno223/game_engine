@@ -34,12 +34,14 @@ function on_message(self, message_id, message, sender)
 		go.set("engine#engine_sound", "speed", speed + 1)
 		local playback_rate = go.get("engine#i4", "playback_rate")
 		go.set ("engine#i4", "playback_rate", playback_rate + idle)
+		go_idle = true
 	end
 	if message_id == hash("stop") then
 		local speed = go.get("engine#engine_sound", "speed")
 		go.set("engine#engine_sound", "speed", speed * 0)
 		local playback_rate = go.get("engine#i4", "playback_rate")
 		go.set ("engine#i4", "playback_rate", playback_rate * 0)
+		go_idle = false
 	end
 
 	-- increasing and decreasing gas algorithms
