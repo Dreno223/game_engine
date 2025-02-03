@@ -213,9 +213,9 @@ end
 
 local function recalculate_values(self, hp1, rpm1, tq1, spd1)
 	-- Perform calculations based on the inputs
+	local maxrpm = (hp * 5252) / tq
 	local maxtq = (hp * 5252) / rpm                   -- Torque from HP and RPM
 	local maxhp = (tq * rpm) / 5252                   -- HP from torque and RPM
-	local maxrpm = (hp * 5252) / tq
 	local maxspd = (rpm / (0.90 * 2.35)) * 0.000892 * 60  -- Speed in mph
 	maxhp = math.floor(maxhp + 0.5)
 	maxtq = math.floor(maxtq + 0.5)
