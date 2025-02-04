@@ -10,6 +10,8 @@ height = 1080
 high_dpi = 1
 fullscreen = 0
 dynamic_orientation = 0
+update_frequency = 240
+vsync = 0
 
 [android]
 input_method = HiddenInputField

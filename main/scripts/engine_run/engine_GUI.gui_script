@@ -89,7 +89,7 @@ function on_input(self, action_id, action)
 	-- engine gas and break
 	---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- 
 
-	if gui.pick_node(self.gas, action.x, action.y) then
+	if gui.pick_node(self.gas, action.x, action.y) and is_running then
 		if action.pressed then
 			timer_id = timer.delay(0.01, true, function()
 				msg.post("engine#engine_control", "gas_increase")
@@ -104,7 +104,7 @@ function on_input(self, action_id, action)
 			timer_active = false
 		end
 	end
-	if gui.pick_node(self.brake, action.x, action.y) and gear > 0 then
+	if gui.pick_node(self.brake, action.x, action.y) and is_running and gear > 0 then
 		if action.pressed then
 			timer_id = timer.delay(0.01, true, function()
 				gas_idle = false
@@ -283,6 +283,16 @@ local function speed_slider(self, dt)
 end
 
 ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- 
+-- rpm function
+---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ----
+local crt_rpm = nil
+local function crt_rpm (self,dt)
+	local current_rpm= tostring(current_rpm)
+	print(current_rpm)
+	gui.set_text(gui.get_node("crt_rpm1"), current_rpm)
+end
+
+---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- 
 -- gear function
 ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- 
 
@@ -329,4 +339,5 @@ function update(self, dt)
 	rpm_slider(self, dt)
 	torque_slider(self, dt)
 	speed_slider(self, dt)
+	crt_rpm(self, dt)
 end

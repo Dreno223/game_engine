@@ -23,7 +23,7 @@ local dyn_torque = 0
 local torque = 500
 local max_rpm = 0
 local tire_D = 18 
-
+	
 -- idle 5 is equal to 600 rpm if its 1000 rpm it would be 8.333333333333333333
 local idle = 5
 
@@ -31,7 +31,7 @@ local idle = 5
 function on_message(self, message_id, message, sender)
 	if message_id == hash("start") then
 		local speed = go.get("engine#engine_sound", "speed")
-		go.set("engine#engine_sound", "speed", speed + 1)
+		go.set("engine#engine_sound", "speed", speed + 0.5)
 		local playback_rate = go.get("engine#i4", "playback_rate")
 		go.set ("engine#i4", "playback_rate", playback_rate + idle)
 		go_idle = true
@@ -124,7 +124,15 @@ local function idle_engine(self, dt)
 	end
 end
 
+local function rpm (self, dt)
+	local playback_rate = go.get("engine#i4", "playback_rate")
+	playback_rate = playback_rate * 118.75
+	playback_rate = math.floor(playback_rate + 0.5)
+	msg.post("/engine_run#engine_run", "crt_rpm", {massege = playback_rate})
+end
+
 function update(self, dt)
+	rpm(self, dt)
 	if go_idle == true then
 		idle_engine(self, dt) -- Only adjust idle when it's necessary (not during active gas input)
 	end
