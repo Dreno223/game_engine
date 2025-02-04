@@ -7,6 +7,7 @@ local is_start_enabled = true
 local is_running = false
 -- variables
 local gear = 0
+local crt_rpm_value = 0
 -- variables for slider
 local hp = 0
 local rpm = 0
@@ -35,7 +36,14 @@ function init (self)
 	self.drag = false
 	self.selectedSlider = 0
 end
+function on_message(self, action_id, message, sender)
+	print("Message received:", action_id)  -- Debugging
 
+	if action_id == hash("cool") then
+		print("Received correct RPM message:", message.message)  -- Debugging
+		crt_rpm_value = message.message  -- Update RPM value
+	end
+end
 ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- 
 ---- function on input
 ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- 
@@ -283,13 +291,43 @@ local function speed_slider(self, dt)
 end
 
 ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- 
--- rpm function
+-- rpm & speed function
 ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ----
-local crt_rpm = nil
+
 local function crt_rpm (self,dt)
-	local current_rpm= tostring(current_rpm)
-	print(current_rpm)
+	local crt_speed = 0
+	local current_rpm = tostring(crt_rpm_value)
+	
 	gui.set_text(gui.get_node("crt_rpm1"), current_rpm)
+	print (crt_rpm_value)
+
+	if gear == 6 then
+		crt_speed = (crt_rpm_value / (0.90 * 2.35)) * 0.000892 * 60
+		crt_speed = math.floor(crt_speed + 0.5)
+		local crt_speed = tostring(crt_speed)
+	elseif gear == 5 then
+		crt_speed = (crt_rpm_value / (1.11 * 2.35)) * 0.000892 * 60
+		crt_speed = math.floor(crt_speed + 0.5)
+		local crt_speed = tostring(crt_speed)
+	elseif gear == 4 then
+		crt_speed = (crt_rpm_value / (1.36 * 2.35)) * 0.000892 * 60
+		crt_speed = math.floor(crt_speed + 0.5)
+		local crt_speed = tostring(crt_speed)
+	elseif gear == 3 then
+		crt_speed = (crt_rpm_value / (1.70 * 2.35)) * 0.000892 * 60
+		crt_speed = math.floor(crt_speed + 0.5)
+		local crt_speed = tostring(crt_speed)
+	elseif gear == 2 then
+		crt_speed = (crt_rpm_value / (1.96 * 2.35)) * 0.000892 * 60
+		crt_speed = math.floor(crt_speed + 0.5)
+		local crt_speed = tostring(crt_speed)
+	elseif gear == 1 then
+		crt_speed = (crt_rpm_value / (2.96 * 2.35)) * 0.000892 * 60
+		crt_speed = math.floor(crt_speed + 0.5)
+		local crt_speed = tostring(crt_speed)
+	end
+	
+	gui.set_text(gui.get_node("crt_spd1"), crt_speed)
 end
 
 ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- 

@@ -29,6 +29,11 @@ local idle = 5
 
 -- on messege
 function on_message(self, message_id, message, sender)
+
+	---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- 
+	-- start and stop car
+	---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- 
+	
 	if message_id == hash("start") then
 		local speed = go.get("engine#engine_sound", "speed")
 		go.set("engine#engine_sound", "speed", speed + 0.5)
@@ -43,8 +48,9 @@ function on_message(self, message_id, message, sender)
 		go.set ("engine#i4", "playback_rate", playback_rate * 0)
 		go_idle = false
 	end
-
+	---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- 
 	-- increasing and decreasing gas algorithms
+	---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- 
 	if message_id == hash("gas_increase") then
 		local speed = go.get("engine#engine_sound", "speed")
 		local playback_rate = go.get("engine#i4", "playback_rate")
@@ -75,6 +81,9 @@ function on_message(self, message_id, message, sender)
 		print(speed)
 		print(playback_rate)
 	end
+	---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- 
+	-- gears
+	---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- 
 	if message_id == hash("gearup") then
 		if gear >= 6 then
 			print ("warning cant go over gear 6")
@@ -93,10 +102,9 @@ function on_message(self, message_id, message, sender)
 			print(gear)
 		end
 	end
-	if message_id == hash("engine_vol") then
-		local engine_volume = message.engine_vol
-		go.set("engine#engine_sound", "gain", (gain - 0) + engine_volume)
-	end
+	---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- 
+	-- idle engine
+	---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- 
 	if message_id == hash("gas_idle") then
 		go_idle = true
 		print(go_idle)
@@ -106,18 +114,24 @@ function on_message(self, message_id, message, sender)
 	end
 end
 
+---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- 
+-- engine idle algorithm
+---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- 
+
 local function idle_engine(self, dt)
+	local dcr_ply_rt = 0.25
+	local dcr_spd = 0.01375
 	if go_idle then
 		local speed = go.get("engine#engine_sound", "speed")
 		local playback_rate = go.get("engine#i4", "playback_rate")
 
 		-- Gradually reduce speed when idle
 		if playback_rate > idle then
-			go.set("engine#i4", "playback_rate", playback_rate - 0.25)
-			go.set("engine#engine_sound", "speed", speed - 0.01375)
+			go.set("engine#i4", "playback_rate", playback_rate - dcr_ply_rt)
+			go.set("engine#engine_sound", "speed", speed - dcr_spd)
 		elseif playback_rate < idle then
-			go.set("engine#i4", "playback_rate", playback_rate + 0.25)
-			go.set("engine#engine_sound", "speed", speed + 0.01375)
+			go.set("engine#i4", "playback_rate", playback_rate + dcr_ply_rt)
+			go.set("engine#engine_sound", "speed", speed + dcr_spd)
 		else
 			go_idle = false -- Stop idle process when playback rate reaches idle
 		end
@@ -128,7 +142,7 @@ local function rpm (self, dt)
 	local playback_rate = go.get("engine#i4", "playback_rate")
 	playback_rate = playback_rate * 118.75
 	playback_rate = math.floor(playback_rate + 0.5)
-	msg.post("/engine_run#engine_run", "crt_rpm", {massege = playback_rate})
+	msg.post("/engine_run#engine_run", "cool", {message = playback_rate})
 end
 
 function update(self, dt)
@@ -137,5 +151,3 @@ function update(self, dt)
 		idle_engine(self, dt) -- Only adjust idle when it's necessary (not during active gas input)
 	end
 end
-
--- decrease engine speed to gas_idle
