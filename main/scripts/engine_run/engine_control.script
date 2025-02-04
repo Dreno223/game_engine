@@ -119,8 +119,12 @@ end
 ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- 
 
 local function idle_engine(self, dt)
-	local dcr_ply_rt = 0.25
-	local dcr_spd = 0.01375
+	local dcr_ply_rt = 0.5
+	local dcr_spd = 0.0275
+	if gear > 0 then
+		dcr_ply_rt = 0.025
+		dcr_spd = 0.001375
+	end
 	if go_idle then
 		local speed = go.get("engine#engine_sound", "speed")
 		local playback_rate = go.get("engine#i4", "playback_rate")
