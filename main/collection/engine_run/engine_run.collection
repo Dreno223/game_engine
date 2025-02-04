@@ -64,3 +64,7 @@ embedded_instances {
   "}\n"
   ""
 }
+embedded_instances {
+  id: "gear"
+  data: ""
+}

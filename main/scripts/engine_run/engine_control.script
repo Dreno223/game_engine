@@ -113,11 +113,11 @@ local function idle_engine(self, dt)
 
 		-- Gradually reduce speed when idle
 		if playback_rate > idle then
-			go.set("engine#i4", "playback_rate", playback_rate - 0.5)
-			go.set("engine#engine_sound", "speed", speed - 0.0275)
+			go.set("engine#i4", "playback_rate", playback_rate - 0.25)
+			go.set("engine#engine_sound", "speed", speed - 0.01375)
 		elseif playback_rate < idle then
-			go.set("engine#i4", "playback_rate", playback_rate + 0.5)
-			go.set("engine#engine_sound", "speed", speed + 0.0275)
+			go.set("engine#i4", "playback_rate", playback_rate + 0.25)
+			go.set("engine#engine_sound", "speed", speed + 0.01375)
 		else
 			go_idle = false -- Stop idle process when playback rate reaches idle
 		end

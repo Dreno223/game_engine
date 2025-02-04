@@ -104,7 +104,7 @@ function on_input(self, action_id, action)
 			timer_active = false
 		end
 	end
-	if gui.pick_node(self.brake, action.x, action.y) then
+	if gui.pick_node(self.brake, action.x, action.y) and gear > 0 then
 		if action.pressed then
 			timer_id = timer.delay(0.01, true, function()
 				gas_idle = false
@@ -217,6 +217,8 @@ local function recalculate_values(self, hp1, rpm1, tq1, spd1)
 	local maxtq = (hp * 5252) / rpm                   -- Torque from HP and RPM
 	local maxhp = (tq * rpm) / 5252                   -- HP from torque and RPM
 	local maxspd = (rpm / (0.90 * 2.35)) * 0.000892 * 60  -- Speed in mph
+	-- 0.90 is based on the last gear ratio
+	-- 2.35 is the gear ratio for all
 	maxhp = math.floor(maxhp + 0.5)
 	maxtq = math.floor(maxtq + 0.5)
 	maxspd = math.floor(maxspd + 0.5)
