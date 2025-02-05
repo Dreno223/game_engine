@@ -37,10 +37,10 @@ function init (self)
 	self.selectedSlider = 0
 end
 function on_message(self, action_id, message, sender)
-	print("Message received:", action_id)  -- Debugging
+	--print("Message received:", action_id)  -- Debugging
 
 	if action_id == hash("cool") then
-		print("Received correct RPM message:", message.message)  -- Debugging
+		--print("Received correct RPM message:", message.message)  -- Debugging
 		crt_rpm_value = message.message  -- Update RPM value
 	end
 end
@@ -299,7 +299,7 @@ local function crt_rpm (self,dt)
 	local current_rpm = tostring(crt_rpm_value)
 	
 	gui.set_text(gui.get_node("crt_rpm1"), current_rpm)
-	print (crt_rpm_value)
+	-- print (crt_rpm_value) -- debuging
 
 	if gear == 6 then
 		crt_speed = (crt_rpm_value / (0.90 * 2.35)) * 0.000892 * 60

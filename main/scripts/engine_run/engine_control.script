@@ -36,9 +36,9 @@ function on_message(self, message_id, message, sender)
 	
 	if message_id == hash("start") then
 		local speed = go.get("engine#engine_sound", "speed")
-		go.set("engine#engine_sound", "speed", speed + 0.5)
+		go.set("engine#engine_sound", "speed", (speed * 0) + 0.5)
 		local playback_rate = go.get("engine#i4", "playback_rate")
-		go.set ("engine#i4", "playback_rate", playback_rate + idle)
+		go.set ("engine#i4", "playback_rate", (playback_rate * 0) + idle)
 		go_idle = true
 	end
 	if message_id == hash("stop") then
@@ -63,8 +63,8 @@ function on_message(self, message_id, message, sender)
 			go.set("engine#engine_sound", "speed", speed - 0)
 			go_idle = false
 		end
-		print(speed)
-		print(playback_rate)
+		-- print(speed) -- debugging
+		-- print(playback_rate) -- debugging
 	end
 	if message_id == hash("gas_decrease") then
 		local speed = go.get("engine#engine_sound", "speed")
@@ -78,8 +78,8 @@ function on_message(self, message_id, message, sender)
 			go.set("engine#engine_sound", "speed", (speed - 0))
 			go_idle = false
 		end
-		print(speed)
-		print(playback_rate)
+		-- print(speed) -- debugging
+		-- print(playback_rate) -- debugging
 	end
 	---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- 
 	-- gears
@@ -107,10 +107,10 @@ function on_message(self, message_id, message, sender)
 	---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- 
 	if message_id == hash("gas_idle") then
 		go_idle = true
-		print(go_idle)
+		-- print(go_idle) -- debugging
 	elseif message_id == hash("gas_idle_n") then
 		go_idle = false
-		print(go_idle)
+		-- print(go_idle) -- debugging
 	end
 end
 
